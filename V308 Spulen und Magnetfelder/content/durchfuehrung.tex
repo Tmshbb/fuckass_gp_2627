@@ -1,26 +1,75 @@
 \section{Durchführung}
-\label{sec:Durchführung}
+\label{sec:Durchfuehrung}
 
-Nicht jedes Protokoll muss in der Reihenfolge
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Auswertung
-  \item Diskussion
-\end{itemize}
-geschrieben werden.
-Wenn es der Versuch zu lässt, ist zum Beispiel auch Folgendes möglich:
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Material 1
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-  \item Material 2
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-\end{itemize}
+Die Spulen wurden jeweils an ein Konstanter-Netzgerät angeschlossen.
+Die Schaltungen wurden im spannungslosen Zustand aufgebaut, und vor dem Einschalten wurden Strom und Spannung am Netzgerät auf null geregelt.
+Die magnetische Flussdichte wurde bei den Zylinderspulen und dem Spulenpaar mit einem Teslameter (MAGSYS HGM09s) gemessen,
+an das wahlweise eine longitudinale oder eine transversale Hall-Sonde angeschlossen werden kann.
+Für die Hysteresekurve wurde ein zweites Teslameter (PCE-MFM 3000) mit einer flachen transversalen Sonde verwendet.
+Die verwendeten Aufbauten sind in \autoref{fig:aufbau} dargestellt.
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[height=4.2cm]{images/spule_lang.jpg}
+        \caption{Lange Spule mit longitudinaler Sonde.}
+        \label{fig:aufbau_spule}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[height=4.2cm]{images/helmholtz.jpg}
+        \caption{Spulenpaar mit transversaler Sonde.}
+        \label{fig:aufbau_helmholtz}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[height=4.2cm]{images/ringspule.jpg}
+        \caption{Ringspule mit Sonde im Luftspalt.}
+        \label{fig:aufbau_ring}
+    \end{subfigure}
+    \caption{Die Versuchsaufbauten.}
+    \label{fig:aufbau}
+\end{figure}
+
+\subsection{Magnetfeld einer langen und einer kurzen Spule}
+\label{sec:durchf_spule}
+
+Zunächst wurde eine lange Spule mit $N = 300$ Windungen, der Länge $l = \qty{15.8}{\centi\metre}$ und dem Durchmesser $\qty{4}{\centi\metre}$ untersucht.
+Der Strom wurde auf den maximal zulässigen Wert von $I = \qty{1.4}{\ampere}$ eingestellt.
+Die longitudinale Sonde wurde in einer Stativklemme befestigt, auf die Höhe der Spulenachse justiert und bis zur Mitte in die Spule geschoben.
+Anschließend wurde die Sonde schrittweise entlang der Achse aus der Spule herausgezogen.
+Für jede Position wurde die Flussdichte notiert und die Position der Sondenspitze mit einem Zollstock gemessen.
+Gemessen wurde sowohl innerhalb als auch außerhalb der Spule, wobei die Schrittweite variiert wurde.
+
+Die Messung wurde mit einer kurzen Spule mit $N = 3400$ Windungen, der Länge $l = \qty{9}{\centi\metre}$ und dem Durchmesser $\qty{12.5}{\centi\metre}$ wiederholt.
+Hier betrug der maximal zulässige und eingestellte Strom $I = \qty{0.5}{\ampere}$.
+
+\subsection{Magnetfeld eines Spulenpaares}
+\label{sec:durchf_helmholtz}
+
+Das Spulenpaar besteht aus zwei Spulen mit je $N = 100$ Windungen, einem mittleren Durchmesser von $\qty{125}{\milli\metre}$ und einer Breite von $\qty{33}{\milli\metre}$.
+Die Spulen stehen auf einer Grundplatte mit Skala, an der ihr Abstand eingestellt werden kann.
+Die beiden Spulen wurden in Reihe geschaltet, sodass sie gleichsinnig vom selben Strom $I = \qty{5}{\ampere}$ durchflossen wurden.
+Die transversale Sonde ist an einem Schlitten befestigt, der auf einer Schiene über den Spulen entlang der Spulenachse verschoben werden kann.
+Ihre Position wurde an der Skala der Schiene abgelesen.
+Ausgehend von der Mitte zwischen den Spulen wurde die Flussdichte entlang der Achse innerhalb und außerhalb des Spulenpaares gemessen,
+wie zuvor mit variierender Schrittweite.
+Die Messung wurde für die drei Mittenabstände $d = \qty{6.9}{\centi\metre}$, $\qty{7.9}{\centi\metre}$ und $\qty{10}{\centi\metre}$ durchgeführt.
+
+\subsection{Hysteresekurve}
+\label{sec:durchf_hysterese}
+
+Für die Aufnahme der Hysteresekurve wurde eine Ringspule mit Eisenkern und $N = 595$ Windungen verwendet.
+Der Eisenring besitzt einen Luftspalt der Breite $d_\text{L} = \qty{3}{\milli\metre}$, in den die transversale Sonde mit einer Halterung eingesetzt wurde.
+Ausgehend von einer unmagnetisierten Probe wurde der Strom zur Aufnahme der Neukurve in Schritten von $\qty{0.8}{\ampere}$ von $\qty{0}{\ampere}$ auf $\qty{8}{\ampere}$ erhöht
+und jeweils die Flussdichte notiert.
+Danach wurde der Strom in Schritten von $\qty{1}{\ampere}$ wieder auf null verringert.
+Um die Stromrichtung umzukehren, wurden die Anschlüsse am Netzgerät umgesteckt.
+Anschließend wurde der Strom in Gegenrichtung wieder bis $\qty{8}{\ampere}$ erhöht.
+Im Bereich kleiner Ströme wurde dabei in Schritten von $\qty{0.2}{\ampere}$ gemessen
+und zusätzlich der Strom eingestellt, bei dem die Flussdichte verschwindet.
+Danach wurde der Strom wieder auf null verringert, die Anschlüsse erneut umgesteckt und der Strom auf dieselbe Weise bis $\qty{8}{\ampere}$ erhöht,
+sodass eine vollständige Hystereseschleife durchlaufen wurde.

@@ -1,4 +1,145 @@
 \section{Theorie}
 \label{sec:Theorie}
 
-\cite{sample}
+Bewegte elektrische Ladungen, also insbesondere elektrische Ströme, erzeugen Magnetfelder.
+Beschrieben werden diese durch die magnetische Feldstärke $\vec{H}$ und die magnetische Flussdichte $\vec{B}$.
+In linearen, isotropen Medien hängen beide über
+\begin{equation}
+    \vec{B} = \mu_0 \mu_\text{r} \vec{H}
+    \label{eq:BH}
+\end{equation}
+zusammen. Dabei ist $\mu_0 \approx 4\pi \cdot \qty{e-7}{\newton\per\ampere\squared}$ die magnetische Feldkonstante
+und $\mu_\text{r}$ die relative Permeabilität des Materials, in Luft gilt $\mu_\text{r} \approx 1$.
+Die Feldlinien von $\vec{B}$ sind immer geschlossen.
+
+\subsection{Magnetfelder von Strömen}
+\label{sec:biot}
+
+Das Magnetfeld eines beliebig geformten, vom Strom $I$ durchflossenen Leiters lässt sich mit dem Gesetz von Biot-Savart berechnen.
+Ein Leiterelement $\dif{\vec{s}}$ liefert am Ort $\vec{r}$ relativ zum Leiterelement den Beitrag
+\begin{equation}
+    \dif{\vec{B}} = \frac{\mu_0 I}{4\pi} \frac{\dif{\vec{s}} \times \vec{r}}{r^3} .
+    \label{eq:biot}
+\end{equation}
+Für eine kreisförmige Leiterschleife mit Radius $R$ folgt daraus das Feld auf der Symmetrieachse im Abstand $x$ vom Mittelpunkt.
+Es zeigt entlang der Achse und hat den Betrag
+\begin{equation}
+    B(x) = \frac{\mu_0 N I}{2} \frac{R^2}{\left( R^2 + x^2 \right)^{3/2}} ,
+    \label{eq:ring}
+\end{equation}
+wobei die Leiterschleife hier bereits durch eine flache Spule mit $N$ Windungen ersetzt wurde, deren Felder sich addieren.
+
+\subsection{Zylinderspule}
+\label{sec:spule}
+
+In einer langen Zylinderspule ($l \gg R$) mit $N$ Windungen ist das Feld im Inneren homogen und parallel zur Spulenachse.
+Sein Betrag ist
+\begin{equation}
+    B = \mu_0 \mu_\text{r} \frac{N}{l} I ,
+    \label{eq:solenoid}
+\end{equation}
+also proportional zur Windungsdichte $N/l$ und zum Strom $I$.
+Außerhalb der Spule fächern die Feldlinien auf und das Feld nimmt schnell ab.
+Für eine Spule endlicher Länge ergibt sich das Feld auf der Achse durch Integration von \autoref{eq:ring} über die Spulenlänge.
+Mit $x$ als Abstand von der Spulenmitte gilt
+\begin{equation}
+    B(x) = \frac{\mu_0 N I}{2 l} \left[ \frac{x + l/2}{\sqrt{R^2 + (x + l/2)^2}} - \frac{x - l/2}{\sqrt{R^2 + (x - l/2)^2}} \right] .
+    \label{eq:spule_endlich}
+\end{equation}
+Für $l \gg R$ geht dies in der Spulenmitte in \autoref{eq:solenoid} über, an den Spulenenden sinkt das Feld auf etwa die Hälfte ab.
+Ist die Spule nicht deutlich länger als ihr Durchmesser, ist das Feld auch im Inneren nicht mehr homogen.
+
+\subsection{Helmholtz-Spulenpaar}
+\label{sec:helmholtz}
+
+Zwei gleiche, flache Spulen mit Radius $R$ und je $N$ Windungen werden auf einer gemeinsamen Achse im Mittenabstand $d$ aufgestellt
+und gleichsinnig vom Strom $I$ durchflossen.
+Mit dem Ursprung in der Mitte zwischen den Spulen überlagern sich die Felder nach \autoref{eq:ring} zu
+\begin{equation}
+    B(x) = \frac{\mu_0 N I R^2}{2} \left[ \frac{1}{\left( R^2 + (x - d/2)^2 \right)^{3/2}} + \frac{1}{\left( R^2 + (x + d/2)^2 \right)^{3/2}} \right] .
+    \label{eq:helmholtz}
+\end{equation}
+Im Zentrum ($x = 0$) ist das Feld
+\begin{equation}
+    B(0) = \frac{\mu_0 N I R^2}{\left( R^2 + d^2/4 \right)^{3/2}} .
+    \label{eq:helmholtz_mitte}
+\end{equation}
+Aus Symmetriegründen verschwindet dort die erste Ableitung $\dif{B}/\dif{x}$.
+Für den Abstand $d = R$ verschwindet zusätzlich die zweite Ableitung, sodass das Feld in einem großen Bereich um die Mitte nahezu homogen ist.
+Diese Anordnung heißt Helmholtz-Spulenpaar, und \autoref{eq:helmholtz_mitte} vereinfacht sich zu
+\begin{equation}
+    B(0) = \left( \frac{4}{5} \right)^{3/2} \frac{\mu_0 N I}{R} .
+    \label{eq:helmholtz_ideal}
+\end{equation}
+Ist $d > R$, sinkt das Feld zur Mitte hin ab und es bilden sich zwei Maxima in der Nähe der Spulen.
+Ist $d < R$, hat das Feld ein einzelnes, stärker ausgeprägtes Maximum in der Mitte.
+
+\subsection{Magnetismus in Materie}
+\label{sec:materie}
+
+Bringt man Materie in ein äußeres Magnetfeld, wird sie magnetisiert.
+Die Magnetisierung $\vec{M}$ trägt zur Flussdichte bei:
+\begin{equation}
+    \vec{B} = \mu_0 \left( \vec{H} + \vec{M} \right) .
+    \label{eq:magnetisierung}
+\end{equation}
+Nach ihrem Verhalten werden drei Arten von Magnetismus unterschieden.
+Diamagnetismus tritt in allen Stoffen auf. Das äußere Feld induziert in den Atomen magnetische Momente, die dem Feld entgegengerichtet sind,
+sodass $\mu_\text{r}$ etwas kleiner als 1 ist.
+Paramagnetische Stoffe besitzen permanente atomare magnetische Momente, die sich im äußeren Feld teilweise ausrichten.
+Die Wärmebewegung wirkt dem entgegen, und $\mu_\text{r}$ ist etwas größer als 1.
+In ferromagnetischen Stoffen wie Eisen richten sich die magnetischen Momente durch ihre Wechselwirkung schon ohne äußeres Feld
+in kleinen Bereichen, den Weißschen Bezirken, parallel aus.
+Ohne äußeres Feld sind die Bezirke statistisch orientiert, sodass das Material nach außen unmagnetisch ist.
+Ein äußeres Feld vergrößert die in Feldrichtung magnetisierten Bezirke auf Kosten der anderen und dreht schließlich ihre Momente,
+bis alle ausgerichtet sind. Dadurch ist $\mu_\text{r}$ sehr groß, je nach Material von etwa $10^2$ bis über $10^5$,
+und hängt selbst von $H$ und von der Vorgeschichte des Materials ab. In diesem Fall gilt $M \gg H$ und damit $B \approx \mu_0 M$.
+
+\subsection{Hysteresekurve}
+\label{sec:hysterese}
+
+Der Zusammenhang zwischen $B$ und $H$ in einem Ferromagneten wird durch die Hysteresekurve beschrieben.
+Ausgehend von einer unmagnetisierten Probe steigt $B$ mit wachsendem $H$ entlang der Neukurve an,
+bis bei der Sättigungsflussdichte $B_\text{S}$ alle Momente ausgerichtet sind.
+Wird $H$ danach wieder auf null verringert, bleibt eine Restmagnetisierung, die Remanenz $B_\text{R}$.
+Erst ein Gegenfeld der Stärke $H_\text{C}$, die Koerzitivfeldstärke, bringt $B$ wieder auf null.
+Bei weiter steigendem Gegenfeld wird die Probe in Gegenrichtung bis zur Sättigung $-B_\text{S}$ magnetisiert.
+Durchläuft $H$ den Bereich erneut in positiver Richtung, entsteht eine zum Ursprung punktsymmetrische Schleife.
+
+Da $\mu_\text{r}$ nicht konstant ist, wird die differentielle relative Permeabilität entlang der Neukurve verwendet:
+\begin{equation}
+    \mu_\text{diff} = \frac{1}{\mu_0} \frac{\dif{B}}{\dif{H}} .
+    \label{eq:mu_diff}
+\end{equation}
+
+\subsection{Ringspule mit Luftspalt}
+\label{sec:ringspule}
+
+Wird eine Spule zu einem Ring mit mittlerem Radius $r_\text{T}$ gebogen (Toroid), gibt es keine Randeffekte und das Feld bleibt im Ring.
+Für die Feldstärke im Ring gilt dann
+\begin{equation}
+    H = \frac{N I}{2\pi r_\text{T}} .
+    \label{eq:toroid}
+\end{equation}
+Um die Flussdichte im Eisenkern messen zu können, besitzt der Ring einen Luftspalt der Breite $d_\text{L}$, in den die Hall-Sonde gesteckt wird.
+Da die Normalkomponente von $\vec{B}$ an der Grenzfläche stetig ist, ist $B$ im Spalt näherungsweise gleich dem $B$ im Eisen.
+Das Durchflutungsgesetz $\oint \vec{H} \cdot \dif{\vec{s}} = N I$ ergibt mit der Eisenlänge $l_\text{Fe} = 2\pi r_\text{T} - d_\text{L}$
+\begin{equation}
+    H_\text{Fe} = \frac{1}{l_\text{Fe}} \left( N I - \frac{B}{\mu_0} d_\text{L} \right) .
+    \label{eq:luftspalt}
+\end{equation}
+Der zweite Term beschreibt die Feldstärke, die im Luftspalt abfällt.
+Wird er vernachlässigt, folgt \autoref{eq:toroid}. Dadurch erscheint die gemessene Hysteresekurve gegenüber der des Eisens gestreckt,
+und die bei $I = 0$ gemessene Remanenz ist kleiner als die des geschlossenen Eisenrings.
+Für $B = 0$ verschwindet der Luftspalt-Term jedoch, sodass die Koerzitivfeldstärke unabhängig davon über $H_\text{C} = N I_\text{C} / l_\text{Fe}$ bestimmt werden kann.
+
+\subsection{Hall-Sonde}
+\label{sec:hall}
+
+Zur Messung von $B$ werden Hall-Sonden verwendet.
+An der Spitze der Sonde befindet sich ein dünnes Halbleiterplättchen, durch das ein konstanter Steuerstrom fließt.
+Steht ein Magnetfeld senkrecht zum Plättchen, werden die Ladungsträger durch die Lorentzkraft seitlich abgelenkt
+und sammeln sich am Rand des Plättchens. Dadurch entsteht senkrecht zu Strom und Magnetfeld die Hall-Spannung $U_\text{H}$,
+die bei konstantem Steuerstrom proportional zu $B$ ist.
+Bei einer transversalen Sonde steht das Plättchen so, dass das Feld senkrecht zum Sondenstab gemessen wird,
+bei einer longitudinalen Sonde wird das Feld entlang des Sondenstabs gemessen.
