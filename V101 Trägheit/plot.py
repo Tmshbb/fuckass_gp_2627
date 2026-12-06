@@ -41,8 +41,8 @@ ax1.plot(phi_rad, F, "o", color="black", markersize=5, zorder=3, label="Messwert
 
 ax1.set_xlabel(r"Auslenkung $\varphi\,/\,\mathrm{rad}$")
 ax1.set_ylabel(r"Rücktreibende Kraft $F\,/\,\mathrm{N}$")
-ax1.set_xlim(left=0)
-ax1.set_ylim(bottom=0)
+ax1.set_xlim(0, np.max(phi_rad) * 1.05)
+ax1.set_ylim(0, (D/r) * np.max(phi_rad))
 ax1.grid(True, linestyle="--", alpha=0.5)
 ax1.legend()
 
@@ -90,8 +90,8 @@ ax2.plot(
 
 ax2.set_xlabel(r"Quadrierter Abstand $a^2\,/\,\mathrm{m^2}$")
 ax2.set_ylabel(r"Quadrierte Periodendauer $T^2\,/\,\mathrm{s^2}$")
-ax2.set_xlim(left=0)
-ax2.set_ylim(bottom=0)
+ax2.set_xlim(0, 0.09)
+ax2.set_ylim(0, 75)
 ax2.grid(True, linestyle="--", alpha=0.5)
 ax2.legend()
 
