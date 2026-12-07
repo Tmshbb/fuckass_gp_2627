@@ -1,12 +1,19 @@
+\section{Zielsetzung}
+\label{sec:Zielsetzung}
+
+Ziel des Versuchs ist es, den Elastizitätsmodul eines Aluminium-, eines Eisen-, eines Messing- und eines Kupferstabes zu bestimmen.
+Dazu wird die Durchbiegung der Stäbe bei einseitiger Einspannung bzw. zweiseitiger Auflage gemessen
+und zusätzlich die Schallgeschwindigkeit in den Stäben bestimmt.
+Anschließend wird überprüft, ob die Ergebnisse beider Methoden übereinstimmen.
+
 \section{Theorie}
 \label{sec:Theorie}
 
 Wird ein Stab der Länge $l$ durch eine Normalspannung $\sigma$ (Kraft pro Fläche) um $\Delta l$ gedehnt,
 gilt für kleine Verformungen das Hookesche Gesetz~\cite{V103}
-\begin{equation}
+\begin{equation*}
     \sigma = E \frac{\Delta l}{l}
-    \label{eq:hooke}
-\end{equation}
+\end{equation*}
 mit dem Elastizitätsmodul $E$ als Materialkonstante.
 Da $\Delta l$ sehr klein ist, wird $E$ hier über die Biegung von Stäben bestimmt
 und zum Vergleich über die Schallgeschwindigkeit, die nicht durch elastische Nachwirkung verfälscht wird.
@@ -60,18 +67,18 @@ fallen heraus, wenn von der Messung mit Last $D_\text{M}$ die Messung ohne Last 
 
 \paragraph{Einseitige Einspannung.}
 Greift die Gewichtskraft $F = m_\text{G} g$ im Abstand $L$ von der Einspannung an (\autoref{fig:einseitig}), ist $M_F = F (L - x)$
-und mit $D(0) = D'(0) = 0$ folgt
+und mit $D(0) = D'(0) = 0$ folgt aus \autoref{eq:biegegleichung}
 \begin{equation}
     D(x) = \frac{F}{2 E I} \left( L x^2 - \frac{x^3}{3} \right)
     \qquad \Rightarrow \qquad
     E = \frac{F}{2 I s} ,
     \label{eq:einseitig}
 \end{equation}
-wobei $s$ die Steigung einer linearen Regression von $D$ gegen $L x^2 - x^3/3$ ist.
+wobei $s$ die Steigung einer linearen Regression von $D$ gegen $L x^2 - x^3/3$ ist und $I$ nach \autoref{eq:flaechentraegheit} berechnet wird.
 
 \paragraph{Zweiseitige Auflage.}
 Liegt der Stab auf zwei Auflagern im Abstand $L$ und greift $F$ in der Mitte an (\autoref{fig:zweiseitig}),
-folgt für $0 \leq x \leq L/2$, mit $x$ als Abstand vom Auflager,
+folgt aus \autoref{eq:biegegleichung} für $0 \leq x \leq L/2$, mit $x$ als Abstand vom Auflager,
 \begin{equation}
     D(x) = \frac{F}{48 E I} \left( 3 L^2 x - 4 x^3 \right)
     \qquad \Rightarrow \qquad
@@ -96,6 +103,7 @@ mit der Dichte $\rho = m/V$ des Stabes.
 Ein Schallimpuls wird an den Stirnseiten größtenteils reflektiert.
 Wird die Laufzeit $t$ für zehn Hin- und Rückläufe durch den Stab der Länge $l$ gemessen, gilt
 \begin{equation}
-    c = \frac{20 \, l}{t} .
+    c = \frac{20 \, l}{t} ,
     \label{eq:laufzeit}
 \end{equation}
+und $E$ folgt aus \autoref{eq:schall}.
