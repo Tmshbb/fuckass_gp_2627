@@ -1,4 +1,143 @@
 \section{Theorie}
 \label{sec:Theorie}
 
-\cite{sample}
+Kräfte, die an der Oberfläche eines Körpers angreifen, können seine Gestalt und sein Volumen verändern.
+Bezieht man die Kraft auf die Fläche, auf die sie wirkt, erhält man die Spannung.
+Ihre Komponente senkrecht zur Oberfläche heißt Normalspannung $\sigma$, die Komponente parallel zur Oberfläche Schubspannung~\cite{V103}.
+Wird ein Stab der Länge $L$ durch eine Normalspannung um $\Delta L$ gedehnt oder gestaucht,
+so ist bei hinreichend kleinen Verformungen die relative Längenänderung proportional zur Spannung.
+Dieser Zusammenhang heißt Hookesches Gesetz:
+\begin{equation}
+    \sigma = E \frac{\Delta L}{L} .
+    \label{eq:hooke}
+\end{equation}
+Der Proportionalitätsfaktor $E$ ist der Elastizitätsmodul, eine Materialkonstante.
+Da die Längenänderung $\Delta L$ bei einer Dehnung sehr klein ist, wird $E$ in diesem Versuch über die Biegung von Stäben bestimmt,
+bei der schon kleine Kräfte gut messbare Verformungen erzeugen.
+Zusätzlich wird $E$ über die Schallgeschwindigkeit in den Stäben bestimmt.
+
+\subsection{Biegung eines Stabes}
+\label{sec:biegung}
+
+Greift an einem Stab eine Kraft senkrecht zu seiner Achse an, wird er gebogen.
+Dabei werden die Schichten auf der einen Seite des Stabes gedehnt und die auf der anderen Seite gestaucht.
+Dazwischen liegt eine Fläche, deren Länge sich nicht ändert und in der keine Spannung auftritt, die neutrale Faser.
+Die Durchbiegung $D(x)$ beschreibt, wie weit sich der Stab an der Stelle $x$ gegenüber dem unbelasteten Zustand verschiebt.
+
+Die äußere Kraft übt auf einen Querschnitt $Q$ an der Stelle $x$ ein Drehmoment $M_F$ aus.
+Die Zug- und Druckspannungen im Querschnitt erzeugen ein entgegengesetztes Drehmoment
+\begin{equation}
+    M_\sigma = \int_Q y \, \sigma(y) \dif{q} ,
+    \label{eq:Msigma}
+\end{equation}
+wobei $y$ der Abstand des Flächenelements $\dif{q}$ von der neutralen Faser ist.
+Im Gleichgewicht gilt an jeder Stelle $M_F = M_\sigma$.
+Eine Faser im Abstand $y$ von der neutralen Faser wird bei einem Krümmungsradius $R$ relativ um $y/R$ gedehnt,
+nach \autoref{eq:hooke} gilt also $\sigma(y) = E y / R$.
+Für kleine Durchbiegungen, also $\left( \dif{D}/\dif{x} \right)^2 \ll 1$, ist die Krümmung näherungsweise $1/R \approx \dif^2 D / \dif{x}^2$.
+Damit folgt die Biegegleichung
+\begin{equation}
+    E I \frac{\dif^2 D}{\dif{x}^2} = M_F(x)
+    \qquad \text{mit} \qquad
+    I = \int_Q y^2 \dif{q} .
+    \label{eq:biegegleichung}
+\end{equation}
+Die Größe $I$ ist das Flächenträgheitsmoment des Querschnitts bezüglich der neutralen Faser.
+Für einen quadratischen Querschnitt mit Kantenlänge $a$ bzw. einen kreisförmigen Querschnitt mit Durchmesser $d$ ergibt sich
+\begin{equation}
+    I_\text{Quadrat} = \frac{a^4}{12}
+    \qquad \text{bzw.} \qquad
+    I_\text{Kreis} = \frac{\pi d^4}{64} .
+    \label{eq:flaechentraegheit}
+\end{equation}
+Beim kreisförmigen Querschnitt ist dabei das axiale Flächenträgheitsmoment gemeint, nicht das doppelt so große polare.
+Das Eigengewicht des Stabes erzeugt ein zusätzliches Drehmoment und damit eine eigene Durchbiegung.
+Da sich die Durchbiegungen bei kleinen Verformungen linear überlagern, fällt dieser Anteil heraus,
+wenn von der Durchbiegung mit Last $D_\text{M}$ die Durchbiegung ohne Last $D_0$ abgezogen wird.
+Dabei fallen auch eine mögliche Krümmung des unbelasteten Stabes und eine schiefe Ausrichtung der Messvorrichtung heraus:
+\begin{equation}
+    D = D_\text{M} - D_0 .
+    \label{eq:differenz}
+\end{equation}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/einseitig.png}
+        \caption{Einseitige Einspannung.}
+        \label{fig:einseitig}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/zweiseitig.png}
+        \caption{Zweiseitige Auflage.}
+        \label{fig:zweiseitig}
+    \end{subfigure}
+    \caption{Durchbiegung eines Stabes bei den beiden Belastungsarten \cite{V103}.}
+    \label{fig:biegung}
+\end{figure}
+
+\subsection{Einseitige Einspannung}
+\label{sec:einseitig}
+
+Ist der Stab an einem Ende fest eingespannt und hängt im Abstand $L$ von der Einspannung ein Gewicht der Masse $m_\text{G}$,
+greift dort die Gewichtskraft $F = m_\text{G} g$ an (siehe \autoref{fig:einseitig}). Damit
+wirkt auf den Querschnitt an der Stelle $x$ das Drehmoment $M_F = F (L - x)$.
+An der Einspannung verschwinden die Durchbiegung und ihre Steigung, $D(0) = 0$ und $D'(0) = 0$.
+Die Integration von \autoref{eq:biegegleichung} liefert damit
+\begin{equation}
+    D(x) = \frac{F}{2 E I} \left( L x^2 - \frac{x^3}{3} \right)
+    \qquad \text{für} \quad 0 \leq x \leq L .
+    \label{eq:einseitig}
+\end{equation}
+$D$ ist also linear in $L x^2 - x^3/3$. Ergibt eine lineare Regression von $D$ gegen diesen Ausdruck die Steigung $m$, so folgt
+\begin{equation}
+    E = \frac{F}{2 I m} .
+    \label{eq:E_einseitig}
+\end{equation}
+
+\subsection{Zweiseitige Auflage}
+\label{sec:zweiseitig}
+
+Liegt der Stab auf zwei Auflagern im Abstand $L$ und greift die Kraft $F$ in der Mitte an (siehe \autoref{fig:zweiseitig}),
+trägt jedes Auflager die Kraft $F/2$. Mit $x$ als Abstand vom linken Auflager ist das Drehmoment für $0 \leq x \leq L/2$ dann $M_F = -\frac{F}{2} x$.
+Mit $D(0) = 0$ und einer waagerechten Tangente in der Stabmitte folgt
+\begin{equation}
+    D(x) = \frac{F}{48 E I} \left( 3 L^2 x - 4 x^3 \right)
+    \qquad \text{für} \quad 0 \leq x \leq \frac{L}{2} .
+    \label{eq:zweiseitig}
+\end{equation}
+Aus Symmetriegründen gilt für die andere Stabhälfte $D(x) = D(L - x)$.
+Analog zu \autoref{eq:E_einseitig} folgt aus der Steigung $m$ einer Regression von $D$ gegen $3 L^2 x - 4 x^3$
+\begin{equation}
+    E = \frac{F}{48 I m} .
+    \label{eq:E_zweiseitig}
+\end{equation}
+In beiden Fällen ist $L$ nicht die Stablänge, sondern der Abstand zwischen Einspannung und Kraftangriffspunkt bzw. zwischen den beiden Auflagern.
+
+\subsection{Elastizitätsmodul und Schallgeschwindigkeit}
+\label{sec:schall}
+
+Ein Stoß auf die Stirnseite eines langen, dünnen Stabes erzeugt eine longitudinale Verformung, die durch den Stab läuft.
+Mit dem Hookeschen Gesetz und der Bewegungsgleichung eines Volumenelements ergibt sich für die Verschiebung $\xi(x,t)$ die Wellengleichung
+\begin{equation}
+    \frac{\partial^2 \xi}{\partial t^2} = \frac{E}{\rho} \frac{\partial^2 \xi}{\partial x^2} ,
+    \label{eq:wellengleichung}
+\end{equation}
+wobei $\rho$ die Dichte des Stabes ist.
+Ihre Lösungen beschreiben Wellen, deren Ausbreitungsgeschwindigkeit
+\begin{equation}
+    c = \sqrt{\frac{E}{\rho}}
+    \qquad \Leftrightarrow \qquad
+    E = \rho c^2
+    \label{eq:schall}
+\end{equation}
+beträgt. Die Dichte ergibt sich aus der Masse $m$ und dem Volumen $V$ des Stabes zu $\rho = m/V$.
+Der Schallimpuls wird an den Stirnseiten des Stabes größtenteils reflektiert und läuft mehrfach hin und her.
+Wird die Laufzeit $t$ für zehn Hin- und Rückläufe durch einen Stab der Länge $l$ gemessen, gilt
+\begin{equation}
+    c = \frac{20 \, l}{t} .
+    \label{eq:laufzeit}
+\end{equation}
