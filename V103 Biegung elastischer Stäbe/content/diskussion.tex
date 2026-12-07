@@ -1,2 +1,163 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+
+Die über die Schallgeschwindigkeit bestimmten dynamischen Elastizitätsmodule $E_{\text{dyn}}$ stimmen im Rahmen ihrer Unsicherheiten gut mit den Literaturrichtwerten überein. Für Aluminium ($(72{,}4 \pm 7{,}2)\,\unit{\giga\pascal}$ gegen $\approx 70\,\unit{\giga\pascal}$), Eisen/Stahl ($(204{,}9 \pm 20{,}5)\,\unit{\giga\pascal}$ gegen $\approx 210\,\unit{\giga\pascal}$), Messing ($(94{,}9 \pm 9{,}5)\,\unit{\giga\pascal}$ gegen $\approx 78\,\unit{\giga\pascal}\text{--}123\,\unit{\giga\pascal}$) und Kupfer ($(122{,}2 \pm 12{,}2)\,\unit{\giga\pascal}$ gegen $\approx 110\,\unit{\giga\pascal}\text{--}130\,\unit{\giga\pascal}$) bestätigen sowohl Dichte als auch Schallgeschwindigkeit die vorläufige Materialzuordnung.
+
+Bei den statischen Biegungsmessungen zeigt sich ein deutlicher Unterschied zwischen einseitiger Einspannung und zweiseitiger Auflage:
+\begin{itemize}
+	\item \textbf{Einseitige Einspannung:} Bei Aluminium ($(61{,}2 \pm 12{,}2)\,\unit{\giga\pascal}$) und Eisen ($(179{,}7 \pm 36{,}0)\,\unit{\giga\pascal}$) liegen die Messwerte im Bereich mehrerer Millimeter und folgen dem erwarteten linearen Verlauf in $L x^2 - \sfrac{1}{3}x^3$ (\autoref{fig:einseitig}). Für kleine $x$ ($\le 120\,\unit{\milli\meter}$) bzw. kleine Durchbiegungen treten leichte Abweichungen durch Haftreibung bzw. Totgang des Taststifts der Messuhr auf. Die Abweichungen zu den Literaturwerten liegen dennoch innerhalb der relativ breiten Fehlerbalken.
+	\item \textbf{Zweiseitige Auflage:} Während der Wert für Messing ($(82{,}5 \pm 16{,}9)\,\unit{\giga\pascal}$) noch im Bereich der Literaturangaben liegt, schlägt die Auswertung für Kupfer ($(2824 \pm 4430)\,\unit{\giga\pascal}$) fehl. Da der Stab bei zweiseitiger Auflage deutlich steifer ist als bei einseitiger Einspannung und nur mit einem zu diesem Zeitpunkt (aufgrund fehlender weiteren Gewichte) maximalen Gewicht $350\,\unit{\gram}$ belastet wurde, betrug die maximale Durchbiegung hier nur etwa $0{,}02\,\unit{\milli\meter}$ statt wie der in der Anleitung empfohlenen $3\,\unit{\milli\meter}$ bis $7\,\unit{\milli\meter}$. Damit geht $\Delta D \approx 0{,}0071\,\unit{\milli\meter}$ unter. Eine größere Belastungsmasse würde hier die erhaltenen Messwerte verbessern.
+	\item \textbf{Dominierende Fehlerquellen:} Ein kritischer Punkt des Versuchs ist die Verwendung des Maßbandes für Längen, Positionen und Querschnittsmaße. Da $I \propto d^4$ bzw. $I \propto a^4$ in $E_{\text{stat}}$ eingeht, bewirkt bereits eine Unsicherheit von $\Delta d = \Delta a = 0{,}5\,\unit{\milli\meter}$ bei $10\,\unit{\milli\meter}$ einen relativen Beitrag von $20\,\%$ zur Gesamtunsicherheit von $E_{\text{stat}}$ , sowie $10\,\%$ bei der Dichte.
+	\item \textbf{Ausreißer bei der Schalllaufzeit:} Die vereinzelten Abweichungen in \autoref{tab:anhang_schall} ($3972\,\unit{\micro\second}$ bei Messing sowie $2924\,\unit{\micro\second}$ und $2925\,\unit{\micro\second}$ bei Kupfer) weichen um rund eine einfache bzw. doppelte Hin- und Rücklaufzeit ($\approx 320\,\unit{\micro\second}\text{--}360\,\unit{\micro\second}$) von den übrigen Werten ab. Ursache ist womöglich ein unregelmäßiges Eintreffen der reflektierten Schallimpulse. Nach Ausschluss dieser Ausreißer sind die verbleibenden Laufzeiten gut reproduzierbar.
+\end{itemize}
+
+Insgesamt erweist sich die dynamische Messung über die Schallgeschwindigkeit als das präzisere und weniger fehleranfällige Verfahren zur Bestimmung des Elastizitätsmoduls, da sie unabhängig von Querschnittsbiegungen, Auflage- oder Einspannnachgiebigkeiten sowie elastischer Nachwirkung arbeitet und durch die Mittelung über 20 Durchläufe eine hohe Zeitauflösung erreicht.
+
+\clearpage
+\appendix
+\section{Messwerttabellen}
+
+\begin{table}[H]
+	\centering
+	\caption{Durchbiegungsmesswerte für Stab~1 (rund, Aluminium) bei einseitiger Einspannung.}
+	\label{tab:anhang_stab1}
+	\begin{tabular}{cccc}
+		\toprule
+		\shortstack{$x$\\in \unit{\milli\meter}} &
+		\shortstack{$D_0$\\in \unit{\milli\meter}} &
+		\shortstack{$D_M$\\in \unit{\milli\meter}} &
+		\shortstack{$D = D_0 - D_M$\\in \unit{\milli\meter}} \\
+		\midrule
+		$30{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $11{,}150 \pm 0{,}005$ & $0{,}010 \pm 0{,}007$ \\
+		$60{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $11{,}150 \pm 0{,}005$ & $0{,}010 \pm 0{,}007$ \\
+		$90{,}0 \pm 1{,}0$ & $11{,}170 \pm 0{,}005$ & $11{,}150 \pm 0{,}005$ & $0{,}020 \pm 0{,}007$ \\
+		$120{,}0 \pm 1{,}0$ & $11{,}170 \pm 0{,}005$ & $11{,}140 \pm 0{,}005$ & $0{,}030 \pm 0{,}007$ \\
+		$150{,}0 \pm 1{,}0$ & $11{,}170 \pm 0{,}005$ & $10{,}960 \pm 0{,}005$ & $0{,}210 \pm 0{,}007$ \\
+		$180{,}0 \pm 1{,}0$ & $11{,}170 \pm 0{,}005$ & $10{,}640 \pm 0{,}005$ & $0{,}530 \pm 0{,}007$ \\
+		$210{,}0 \pm 1{,}0$ & $11{,}170 \pm 0{,}005$ & $10{,}310 \pm 0{,}005$ & $0{,}860 \pm 0{,}007$ \\
+		$240{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $9{,}910 \pm 0{,}005$ & $1{,}250 \pm 0{,}007$ \\
+		$270{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $9{,}540 \pm 0{,}005$ & $1{,}620 \pm 0{,}007$ \\
+		$300{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $9{,}130 \pm 0{,}005$ & $2{,}030 \pm 0{,}007$ \\
+		$330{,}0 \pm 1{,}0$ & $11{,}130 \pm 0{,}005$ & $8{,}700 \pm 0{,}005$ & $2{,}430 \pm 0{,}007$ \\
+		$360{,}0 \pm 1{,}0$ & $11{,}120 \pm 0{,}005$ & $8{,}240 \pm 0{,}005$ & $2{,}880 \pm 0{,}007$ \\
+		$390{,}0 \pm 1{,}0$ & $11{,}110 \pm 0{,}005$ & $7{,}690 \pm 0{,}005$ & $3{,}420 \pm 0{,}007$ \\
+		$420{,}0 \pm 1{,}0$ & $11{,}070 \pm 0{,}005$ & $7{,}190 \pm 0{,}005$ & $3{,}880 \pm 0{,}007$ \\
+		$450{,}0 \pm 1{,}0$ & $10{,}830 \pm 0{,}005$ & $6{,}680 \pm 0{,}005$ & $4{,}150 \pm 0{,}007$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Durchbiegungsmesswerte für Stab~2 (rund, Eisen) bei einseitiger Einspannung.}
+	\label{tab:anhang_stab2}
+	\begin{tabular}{cccc}
+		\toprule
+		\shortstack{$x$\\in \unit{\milli\meter}} &
+		\shortstack{$D_0$\\in \unit{\milli\meter}} &
+		\shortstack{$D_M$\\in \unit{\milli\meter}} &
+		\shortstack{$D = D_0 - D_M$\\in \unit{\milli\meter}} \\
+		\midrule
+		$30{,}0 \pm 1{,}0$ & $11{,}150 \pm 0{,}005$ & $11{,}150 \pm 0{,}005$ & $0{,}000 \pm 0{,}007$ \\
+		$60{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $11{,}150 \pm 0{,}005$ & $0{,}010 \pm 0{,}007$ \\
+		$90{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $11{,}150 \pm 0{,}005$ & $0{,}010 \pm 0{,}007$ \\
+		$120{,}0 \pm 1{,}0$ & $11{,}150 \pm 0{,}005$ & $11{,}150 \pm 0{,}005$ & $0{,}000 \pm 0{,}007$ \\
+		$150{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $11{,}100 \pm 0{,}005$ & $0{,}060 \pm 0{,}007$ \\
+		$180{,}0 \pm 1{,}0$ & $11{,}160 \pm 0{,}005$ & $10{,}930 \pm 0{,}005$ & $0{,}230 \pm 0{,}007$ \\
+		$210{,}0 \pm 1{,}0$ & $11{,}150 \pm 0{,}005$ & $10{,}750 \pm 0{,}005$ & $0{,}400 \pm 0{,}007$ \\
+		$240{,}0 \pm 1{,}0$ & $11{,}110 \pm 0{,}005$ & $10{,}560 \pm 0{,}005$ & $0{,}550 \pm 0{,}007$ \\
+		$270{,}0 \pm 1{,}0$ & $11{,}030 \pm 0{,}005$ & $10{,}340 \pm 0{,}005$ & $0{,}690 \pm 0{,}007$ \\
+		$300{,}0 \pm 1{,}0$ & $10{,}930 \pm 0{,}005$ & $10{,}110 \pm 0{,}005$ & $0{,}820 \pm 0{,}007$ \\
+		$330{,}0 \pm 1{,}0$ & $10{,}820 \pm 0{,}005$ & $9{,}930 \pm 0{,}005$ & $0{,}890 \pm 0{,}007$ \\
+		$360{,}0 \pm 1{,}0$ & $10{,}710 \pm 0{,}005$ & $9{,}680 \pm 0{,}005$ & $1{,}030 \pm 0{,}007$ \\
+		$390{,}0 \pm 1{,}0$ & $10{,}590 \pm 0{,}005$ & $9{,}440 \pm 0{,}005$ & $1{,}150 \pm 0{,}007$ \\
+		$420{,}0 \pm 1{,}0$ & $10{,}480 \pm 0{,}005$ & $9{,}160 \pm 0{,}005$ & $1{,}320 \pm 0{,}007$ \\
+		$450{,}0 \pm 1{,}0$ & $10{,}320 \pm 0{,}005$ & $8{,}860 \pm 0{,}005$ & $1{,}460 \pm 0{,}007$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\setlength{\tabcolsep}{4.5pt}
+	\caption{Durchbiegungsmesswerte für Stab~3 (rechteckig, Messing) bei zweiseitiger Auflage.}
+	\label{tab:anhang_stab3}
+	\begin{tabular}{cccc|cccc}
+		\toprule
+		\multicolumn{4}{c|}{Messreihe 1 ($x_A$ ab Auflager $A$)} & \multicolumn{4}{c}{Messreihe 2 ($x_B$ Richtung Auflager $B$)} \\
+		\shortstack{$x_A \pm 1{,}0$\\in \unit{\milli\meter}} &
+		\shortstack{$D_0 \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D_M \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D \pm 0{,}007$\\in \unit{\milli\meter}} &
+		\shortstack{$x_B \pm 1{,}0$\\in \unit{\milli\meter}} &
+		\shortstack{$D_0 \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D_M \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D \pm 0{,}007$\\in \unit{\milli\meter}} \\
+		\midrule
+		$303{,}0$ & $9{,}620$ & $9{,}520$ & $0{,}100$ & $247{,}0$ & $10{,}620$ & $10{,}560$ & $0{,}060$ \\
+		$328{,}0$ & $9{,}630$ & $9{,}520$ & $0{,}110$ & $222{,}0$ & $10{,}830$ & $10{,}650$ & $0{,}180$ \\
+		$353{,}0$ & $9{,}540$ & $9{,}510$ & $0{,}030$ & $197{,}0$ & $10{,}920$ & $10{,}770$ & $0{,}150$ \\
+		$378{,}0$ & $9{,}530$ & $9{,}480$ & $0{,}050$ & $172{,}0$ & $11{,}040$ & $10{,}990$ & $0{,}050$ \\
+		$403{,}0$ & $9{,}450$ & $9{,}400$ & $0{,}050$ & $147{,}0$ & $11{,}100$ & $11{,}080$ & $0{,}020$ \\
+		$428{,}0$ & $9{,}410$ & $9{,}360$ & $0{,}050$ & $122{,}0$ & $11{,}140$ & $11{,}140$ & $0{,}000$ \\
+		$453{,}0$ & $9{,}380$ & $9{,}290$ & $0{,}090$ & $97{,}0$ & $11{,}140$ & $11{,}150$ & $-0{,}010$ \\
+		$478{,}0$ & $9{,}350$ & $9{,}320$ & $0{,}030$ & $72{,}0$ & $11{,}150$ & $11{,}160$ & $-0{,}010$ \\
+		$503{,}0$ & $9{,}370$ & $9{,}350$ & $0{,}020$ & $47{,}0$ & $11{,}150$ & $11{,}160$ & $-0{,}010$ \\
+		$528{,}0$ & $9{,}380$ & $9{,}400$ & $-0{,}020$ & $28{,}0$ & $11{,}160$ & $11{,}160$ & $0{,}000$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\setlength{\tabcolsep}{4.5pt}
+	\caption{Durchbiegungsmesswerte für Stab~4 (rechteckig, Kupfer) bei zweiseitiger Auflage.}
+	\label{tab:anhang_stab4}
+	\begin{tabular}{cccc|cccc}
+		\toprule
+		\multicolumn{4}{c|}{Messreihe 1 ($x_A$ ab Auflager $A$)} & \multicolumn{4}{c}{Messreihe 2 ($x_B$ Richtung Auflager $B$)} \\
+		\shortstack{$x_A \pm 1{,}0$\\in \unit{\milli\meter}} &
+		\shortstack{$D_0 \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D_M \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D \pm 0{,}007$\\in \unit{\milli\meter}} &
+		\shortstack{$x_B \pm 1{,}0$\\in \unit{\milli\meter}} &
+		\shortstack{$D_0 \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D_M \pm 0{,}005$\\in \unit{\milli\meter}} &
+		\shortstack{$D \pm 0{,}007$\\in \unit{\milli\meter}} \\
+		\midrule
+		$303{,}0$ & $10{,}190$ & $10{,}050$ & $0{,}140$ & $247{,}0$ & $11{,}120$ & $11{,}100$ & $0{,}020$ \\
+		$328{,}0$ & $10{,}220$ & $10{,}120$ & $0{,}100$ & $222{,}0$ & $11{,}140$ & $11{,}120$ & $0{,}020$ \\
+		$353{,}0$ & $10{,}320$ & $10{,}240$ & $0{,}080$ & $197{,}0$ & $11{,}150$ & $11{,}150$ & $0{,}000$ \\
+		$378{,}0$ & $10{,}380$ & $10{,}310$ & $0{,}070$ & $172{,}0$ & $11{,}150$ & $11{,}150$ & $0{,}000$ \\
+		$403{,}0$ & $10{,}430$ & $10{,}390$ & $0{,}040$ & $147{,}0$ & $11{,}150$ & $11{,}160$ & $-0{,}010$ \\
+		$428{,}0$ & $10{,}400$ & $10{,}340$ & $0{,}060$ & $122{,}0$ & $11{,}160$ & $11{,}150$ & $0{,}010$ \\
+		$453{,}0$ & $10{,}330$ & $10{,}290$ & $0{,}040$ & $97{,}0$ & $11{,}160$ & $11{,}160$ & $0{,}000$ \\
+		$478{,}0$ & $10{,}190$ & $10{,}140$ & $0{,}050$ & $72{,}0$ & $11{,}160$ & $11{,}160$ & $0{,}000$ \\
+		$503{,}0$ & $10{,}010$ & $9{,}950$ & $0{,}060$ & $47{,}0$ & $11{,}170$ & $11{,}160$ & $0{,}010$ \\
+		$528{,}0$ & $9{,}860$ & $9{,}810$ & $0{,}050$ & $28{,}0$ & $11{,}170$ & $11{,}160$ & $0{,}010$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\setlength{\tabcolsep}{5pt}
+	\caption{Gemessene 20-fache Schalllaufzeiten $t_{20}$ in \unit{\micro\second} (jeweils $\pm 1\,\unit{\micro\second}$ Zählerauflösung) für alle vier Probestäbe.}
+	\label{tab:anhang_schall}
+	\begin{tabular}{ccccc}
+		\toprule
+		Messung &
+		\shortstack{Stab~1\\(rund, Alu)} &
+		\shortstack{Stab~2\\(rund, Eisen)} &
+		\shortstack{Stab~3\\(rechteckig, Messing)} &
+		\shortstack{Stab~4\\(rechteckig, Kupfer)} \\
+		\midrule
+		1 & $2319$ & $2333$ & $3972^*$ & $3245$ \\
+		2 & $2323$ & $2337$ & $3571$ & $2924^*$ \\
+		3 & $2322$ & $2331$ & $3569$ & $3249$ \\
+		4 & $2319$ & $2330$ & $3571$ & $3243$ \\
+		5 & $2323$ & $2336$ & $3571$ & $2925^*$ \\
+		\bottomrule
+		\multicolumn{5}{l}{\footnotesize $^*$Ausreißer (Fehlauslösung der Torstufe); nicht in der Mittelwertbildung berücksichtigt.}
+	\end{tabular}
+\end{table}

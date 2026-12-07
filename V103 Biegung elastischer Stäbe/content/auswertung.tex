@@ -1,31 +1,118 @@
 \section{Auswertung}
 \label{sec:Auswertung}
 
-\begin{figure}
-  \centering
-  \includegraphics{plot.pdf}
-  \caption{Plot.}
-  \label{fig:plot}
-\end{figure}
+\subsection{Messgrößen und Unsicherheiten}
+Alle Längen- und Positionsmessungen an den Probestäben wurden mithilfe eines Maßbandes durchgeführt, für das aufgrund der Teilstrichabstände eine Messunsicherheit von $\Delta L = \Delta x = 1,0\unit{\mm}$ angesetzt wird. Die Durchmesser $d$ der zylindrischen Stäbe sowie die Kantenlängen $a$ der quadratischen Stäbe wurden zu $10,0\unit{\mm}$ mit einer geschätzten Unsicherheit von $\Delta d = \Delta a = 0,5\unit{\mm}$ bestimmt. Die Aufhängungsmasse über den Verlauf des Versuchs betrug $m = {350}\unit{\gram}$, was mit der Erdbeschleunigung $g = 9,81\unit{\meter\per\second\squared}$ einer Gewichtskraft von $F = 3,434\unit{\newton}$ entspricht.
 
-\begin{table}
-  \centering
-  \caption{Eine Beispieltabelle mit Messdaten.}
-  \label{tab:tabelle}
-  \sisetup{table-format=1.1, per-mode=reciprocal}
-  \begin{tblr}{
-      colspec = {S[table-format=3.0] S[table-format=2.1] S},
-      row{1} = {guard, mode=math},
-      vline{4} = {2}{-}{text=\clap{$\pm$}},
-    }
-    \toprule
-    U \mathbin{/} \unit{\volt} & I \mathbin{/} \unit{\micro\ampere} & \SetCell[c=2]{c} N \mathbin{/} \unit{\per\second} & \\
-    \midrule
-    360 & 0.1 & 98.3 & 0.9 \\
-    400 & 0.2 & 99.8 & 1.0 \\
-    420 & 0.2 & 99.1 & 0.9 \\
-    \bottomrule
-  \end{tblr}
+Bei den Messuhren entspricht ein Teilstrich einer Stiftverschiebung von $10\unit{\micro\meter}$ ($0,01\unit{\mm}$). Mit der Ableseunsicherheit von einem halben Teilstrich ($\Delta D_{\text{einzel}} = 0,005\unit{\mm}$) ergibt sich für die Durchbiegung unter Last $D(x) = |D_M(x) - D_0(x)|$ nach Gaußscher Fehlerfortpflanzung:
+\begin{equation*}
+	\Delta D = \sqrt{(\Delta D_M)^2 + (\Delta D_0)^2} = \sqrt{2} \cdot 0,005\unit{\mm} \approx 0,0071\unit{\mm} \, .
+\end{equation*}
+
+\subsection{Materialzuordnung über die Massendichte}
+Aus den Gesamtlängen $L_{\text{ges}}$, den Querschnittsabmessungen und den gewogenen Massen $m_{\text{Stab}}$ lassen sich die Dichten $\rho = \frac{m_{\text{Stab}}}{V}$ der vier Stäbe bestimmen und vorläufig bekannten Materialien zuordnen (Tabelle~\ref{tab:dichten}).
+
+\begin{table}[H]
+	\centering
+	\caption{Abmessungen, Massen und berechnete Dichten der untersuchten Stäbe.}
+	\label{tab:dichten}
+	\begin{tabular}{lccccc}
+		\toprule
+		Probe &
+		Querschnitt &
+		\shortstack{$L_{\text{ges}}$\\in \unit{\milli\meter}} &
+		\shortstack{$m_{\text{Stab}}$\\in $\unit{\gram}$} &
+		\shortstack{$\rho_{\text{exp}}$\\in $\unit{\gram\per\cubic\centi\meter}$} &
+		\shortstack{Vermutetes Material\\($\rho_{\text{Lit}}$ in $\unit{\gram\per\cubic\centi\meter}$)} \\
+		\midrule
+		Stab~1 & \shortstack{rund\\($d = 10{,}0 \pm 0{,}5\,\unit{\milli\meter}$)} & $592{,}0 \pm 1{,}0$ & $129{,}4 \pm 0{,}1$ & $2{,}78 \pm 0{,}28$ & Aluminium ($2{,}70$) \\
+		\addlinespace[3pt]
+		Stab~2 & \shortstack{rund\\($d = 10{,}0 \pm 0{,}5\,\unit{\milli\meter}$)} & $601{,}0 \pm 1{,}0$ & $364{,}4 \pm 0{,}1$ & $7{,}72 \pm 0{,}77$ & Eisen / Stahl ($7{,}85$) \\
+		\addlinespace[3pt]
+		Stab~3 & \shortstack{quadratisch\\($a = 10{,}0 \pm 0{,}5\,\unit{\milli\meter}$)} & $602{,}0 \pm 1{,}0$ & $502{,}5 \pm 0{,}1$ & $8{,}35 \pm 0{,}84$ & Messing ($8{,}50$) \\
+		\addlinespace[3pt]
+		Stab~4 & \shortstack{quadratisch\\($a = 10{,}0 \pm 0{,}5\,\unit{\milli\meter}$)} & $601{,}0 \pm 1{,}0$ & $535{,}3 \pm 0{,}1$ & $8{,}90 \pm 0{,}89$ & Kupfer ($8{,}96$) \\
+		\bottomrule
+	\end{tabular}
 \end{table}
 
-Siehe \autoref{fig:plot} und \autoref{tab:tabelle}!
+\subsection{Biegung bei einseitiger Einspannung}
+Für einen einseitig eingespannten Stab der freien Länge $L$ gilt für die Durchbiegung $D(x)$ an der Stelle $x$ \autoref{eq:einseitig} ,
+wobei aus \autoref{eq:flaechentraegheit} das Flächenträgheitsmoment eines Vollzylinders $I_{\text{Zyl}} = \frac{\pi d^4}{64}$ hervorgeht. Die zugehörigen Werte der Durchbiegung finden sich für Stab 1 in \autoref{tab:anhang_stab1} und für Stab 2 in \autoref{tab:anhang_stab2} im Anhang.
+Durch lineare Regression von $D(x)$ gegen $L x^2 - \frac{x^3}{3}$ (\autoref{fig:stab_einseitig}) wird die Steigung $m_1$ bestimmt und daraus gemäß \autoref{eq:biegegleichung} nach E umgestellt. Die lineare Ausgleichsrechnung der Stäbe erfolgte mithilfe eines Curve Fits unter Verwendung der Messunsicherheit $\Delta D$) aus der Bibliothek Scipy \cite{scipy}. Demnach gilt:
+\begin{equation*}
+	E = \frac{F}{2 m_1 I_{\text{Zyl}}} \quad \text{mit} \quad \frac{\Delta E}{E} = \sqrt{\left(\frac{\Delta F}{F}\right)^2 + \left(\frac{\Delta m_1}{m_1}\right)^2 + \left(\frac{4 \Delta d}{d}\right)^2}
+\end{equation*}
+Es ergeben sich
+\begin{align}
+	E_{\text{stat, Alu}} &= (61{,}2 \pm 12{,}2)\,\unit{\giga\pascal} \quad (\text{bzw. } (58{,}9 \pm 11{,}8)\,\unit{\giga\pascal} \text{ für } x \ge 150\,\unit{\milli\meter}) \, , \\
+	E_{\text{stat, Eisen}} &= (179{,}7 \pm 36{,}0)\,\unit{\giga\pascal} \quad (\text{bzw. } (183{,}1 \pm 36{,}6)\,\unit{\giga\pascal} \text{ für } x \ge 150\,\unit{\milli\meter}) \, .
+\end{align}
+für die Stäbe.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.82\textwidth]{build/v103_plot_einseitig.pdf}
+	\caption{Durchbiegung $D(x)$ in Abhängigkeit vom Geometriefaktor $L x^2 - \frac{1}{3}x^3$ bei einseitiger Einspannung für Stab 1 (Aluminium) und Stab 2 (Eisen).}
+	\label{fig:stab_einseitig}
+\end{figure}
+
+\subsection{Biegung bei zweiseitiger Auflage}
+Für die zweiseitig aufgelegten Rechteckstäbe (Stützweite $L$, Aufhängung des Gewichts in der Mitte bei $\frac{L}{2}$) gilt das Biegungsgesetz (Siehe \autoref{eq:zweiseitig}) für die Stabhälfte $0 \le x \le \sfrac{L}{2}$ (mit $x$ als Abstand zum rechten Auflager $B$)
+wobei für einen quadratischen Querschnitt $I_{\text{quad}} = \frac{a^4}{12}$ gilt. Aus der linearen Ausgleichsgeraden in \autoref{fig:stab_zweiseitig} über die Bibliothek Scipy \cite{scipy} folgt analog:
+\begin{equation*}
+	E = \frac{F}{48 m_2} I_{\text{quad}} \quad \text{mit} \quad \frac{\Delta E}{E} = \sqrt{\left(\frac{\Delta F}{F}\right)^2 + \left(\frac{\Delta m_2}{m_2}\right)^2 + \left(\frac{4 \Delta a}{a}\right)^2} \, .
+\end{equation*}
+
+Mit den ermittelten Regressionssteigungen $m_{2, Messing} = (1{,}040 \pm 0{,}048)\cdot 10^{-9}\,\unit{\per\milli\meter\squared}$ und $m_{2, Kupfer} = (3{,}04 \pm 4{,}73)\cdot 10^{-11}\,\unit{\per\milli\meter\squared}$ erhält man für die statischen Elastizitätsmodule bei zweiseitiger Auflage:
+\begin{align}
+	E_{\text{stat, Messing}} &= (82{,}5 \pm 16{,}9)\,\unit{\giga\pascal} \, , \\
+	E_{\text{stat, Kupfer}} &= (2824 \pm 4430)\,\unit{\giga\pascal} \, .
+\end{align}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.82\textwidth]{build/v103_plot_zweiseitig.pdf}
+	\caption{Durchbiegung $D(x)$ in Abhängigkeit vom Geometriefaktor $3 L^2 x - 4 x^3$ bei zweiseitiger Auflage für Stab 3 (Messing) und Stab 4 (Kupfer).}
+	\label{fig:stab_zweiseitig}
+\end{figure}
+
+\subsection{Dynamische Bestimmung über die Schallgeschwindigkeit}
+Bei der Laufzeitmessung wurde die 20-fache Durchlaufzeit $t_{20}$ elektronisch gezählt und in \autoref{tab:anhang_schall} festgehalten. Die Schallgeschwindigkeit $c$ und der dynamische Elastizitätsmodul $E_{\text{dyn}}$ ergeben sich wie in \autoref{eq:laufzeit} sowie \autoref{eq:schall} zu:
+\begin{equation}
+	c = \frac{20 L_{\text{ges}}}{t_{20}} \quad \text{und} \quad E_{\text{dyn}} = \rho c^2 \, .
+\end{equation}
+Einzelne offensichtliche Fehlmessungen (z.\,B. $3972\unit{\micro\second}$ bei Messing sowie $2924\unit{\micro\second}$ und $2925\unit{\micro\second}$ bei Kupfer), wurden vor der Mittelwertbildung bereinigt. Es ergeben sich
+\begin{align*}
+	\text{Stab 1 (Alu):} \quad \overline{t}_{20} &= (2321{,}2 \pm 2{,}0)\,\unit{\micro\second}, & c &= (5101 \pm 9)\,\unit{\meter\per\second}, & E_{\text{dyn}} &= (72{,}4 \pm 7{,}2)\,\unit{\giga\pascal} \, , \\
+	\text{Stab 2 (Eisen):} \quad \overline{t}_{20} &= (2333{,}4 \pm 3{,}0)\,\unit{\micro\second}, & c &= (5151 \pm 9)\,\unit{\meter\per\second}, & E_{\text{dyn}} &= (204{,}9 \pm 20{,}5)\,\unit{\giga\pascal} \, , \\
+	\text{Stab 3 (Messing):} \quad \overline{t}_{20} &= (3570{,}5 \pm 1{,}0)\,\unit{\micro\second}, & c &= (3372 \pm 6)\,\unit{\meter\per\second}, & E_{\text{dyn}} &= (94{,}9 \pm 9{,}5)\,\unit{\giga\pascal} \, , \\
+	\text{Stab 4 (Kupfer):} \quad \overline{t}_{20} &= (3245{,}7 \pm 3{,}1)\,\unit{\micro\second}, & c &= (3703 \pm 7)\,\unit{\meter\per\second}, & E_{\text{dyn}} &= (122{,}2 \pm 12{,}2)\,\unit{\giga\pascal} \, .
+\end{align*}
+
+\begin{table}[H]
+	\centering
+	\caption{Gegenüberstellung der statisch ($E_{\text{stat}}$) und dynamisch ($E_{\text{dyn}}$) ermittelten Elastizitätsmoduln mit Literaturrichtwerten.}
+	\label{tab:emodul_ergebnisse}
+	\begin{tabular}{lcccc}
+		\toprule
+		Probe (Material) &
+		\shortstack{$c$\\in \unit{\meter\per\second}} &
+		\shortstack{$E_{\text{stat}}$\\in \unit{\giga\pascal}} &
+		\shortstack{$E_{\text{dyn}}$\\in \unit{\giga\pascal}} &
+		\shortstack{$E_{\text{Lit}}$\\in \unit{\giga\pascal}} \\
+		\midrule
+		Stab~1 (Aluminium, rund) & $5101 \pm 9$ & $61{,}2 \pm 12{,}2$ & $72{,}4 \pm 7{,}2$ & $\approx 70$ \\
+		Stab~2 (Eisen, rund) & $5151 \pm 9$ & $179{,}7 \pm 36{,}0$ & $204{,}9 \pm 20{,}5$ & $\approx 210$ \\
+		Stab~3 (Messing, rechteckig) & $3372 \pm 6$ & $82{,}5 \pm 16{,}9$ & $94{,}9 \pm 9{,}5$ & $\approx 78\text{--}123$ \\
+		Stab~4 (Kupfer, rechteckig) & $3703 \pm 7$ & $2824 \pm 4430$ & $122{,}2 \pm 12{,}2$ & $\approx 110\text{--}130$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{build/v103_plot_vergleich.pdf}
+	\caption{Vergleich der experimentell bestimmten Elastizitätsmodule mit den Literaturwerten.}
+	\label{fig:vergleich}
+\end{figure}
