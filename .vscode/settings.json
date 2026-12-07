@@ -1,7 +1,7 @@
 {
   "latex-workshop.latex.rootFile.indicator": "\\begin{document}",
   "gitdoc.enabled": true,
-  "gitdoc.autoCommitDelay": 10000,
+  "gitdoc.autoCommitDelay": 60000,
   "gitdoc.autoPush": "onCommit",
   "gitdoc.autoPull": "onPush",
   "gitdoc.pullOnOpen": true,
