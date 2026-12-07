@@ -100,7 +100,13 @@ und hängt selbst von $H$ und von der Vorgeschichte des Materials ab. In diesem 
 
 Der Zusammenhang zwischen $B$ und $H$ in einem Ferromagneten wird durch die Hysteresekurve beschrieben.
 Ausgehend von einer unmagnetisierten Probe steigt $B$ mit wachsendem $H$ entlang der Neukurve an,
-bis bei der Sättigungsflussdichte $B_\text{S}$ alle Momente ausgerichtet sind.
+bis alle Momente ausgerichtet sind und die Magnetisierung ihren Sättigungswert $M_\text{S}$ erreicht.
+Danach wächst $B$ nur noch wie $\mu_0 H$ weiter. Wegen $M \gg H$ folgt die Sättigungsmagnetisierung
+aus der zugehörigen Sättigungsflussdichte $B_\text{S}$ näherungsweise zu
+\begin{equation}
+    M_\text{S} \approx \frac{B_\text{S}}{\mu_0} .
+    \label{eq:saettigung}
+\end{equation}
 Wird $H$ danach wieder auf null verringert, bleibt eine Restmagnetisierung, die Remanenz $B_\text{R}$.
 Erst ein Gegenfeld der Stärke $H_\text{C}$, die Koerzitivfeldstärke, bringt $B$ wieder auf null.
 Bei weiter steigendem Gegenfeld wird die Probe in Gegenrichtung bis zur Sättigung $-B_\text{S}$ magnetisiert.
@@ -122,15 +128,22 @@ Für die Feldstärke im Ring gilt dann
     \label{eq:toroid}
 \end{equation}
 Um die Flussdichte im Eisenkern messen zu können, besitzt der Ring einen Luftspalt der Breite $d_\text{L}$, in den die Hall-Sonde gesteckt wird.
-Da die Normalkomponente von $\vec{B}$ an der Grenzfläche stetig ist, ist $B$ im Spalt näherungsweise gleich dem $B$ im Eisen.
+Da die Normalkomponente von $\vec{B}$ an der Grenzfläche stetig ist, ist $B$ im Spalt gleich dem $B$ im Eisen, sofern das Streufeld am schmalen Spalt vernachlässigt wird.
 Das Durchflutungsgesetz $\oint \vec{H} \cdot \dif{\vec{s}} = N I$ ergibt mit der Eisenlänge $l_\text{Fe} = 2\pi r_\text{T} - d_\text{L}$
 \begin{equation}
     H_\text{Fe} = \frac{1}{l_\text{Fe}} \left( N I - \frac{B}{\mu_0} d_\text{L} \right) .
     \label{eq:luftspalt}
 \end{equation}
 Der zweite Term beschreibt die Feldstärke, die im Luftspalt abfällt.
-Wird er vernachlässigt, folgt \autoref{eq:toroid}. Dadurch erscheint die gemessene Hysteresekurve gegenüber der des Eisens gestreckt,
-und die bei $I = 0$ gemessene Remanenz ist kleiner als die des geschlossenen Eisenrings.
+Wird er vernachlässigt, folgt \autoref{eq:toroid}. Trägt man $B$ gegen diese Feldstärke auf, erscheint die Hysteresekurve gegenüber der des Eisens geschert,
+also flacher, und die bei $I = 0$ gemessene Remanenz ist kleiner als die des geschlossenen Eisenrings.
+Auch die so bestimmte Permeabilität ist kleiner als die des Eisens: Mit $B = \mu_0 \mu_\text{r} H_\text{Fe}$ folgt aus \autoref{eq:luftspalt}
+für die scheinbare Permeabilität
+\begin{equation}
+    \mu_\text{r,schein} = \frac{B}{\mu_0 H} = \frac{2\pi r_\text{T}}{l_\text{Fe}/\mu_\text{r} + d_\text{L}} < \frac{2\pi r_\text{T}}{d_\text{L}} ,
+    \label{eq:mu_schein}
+\end{equation}
+wobei $H$ nach \autoref{eq:toroid} berechnet ist. Sie ist also selbst für $\mu_\text{r} \to \infty$ durch das Verhältnis von Ringumfang zu Spaltbreite begrenzt.
 Für $B = 0$ verschwindet der Luftspalt-Term jedoch, sodass die Koerzitivfeldstärke unabhängig davon über $H_\text{C} = N I_\text{C} / l_\text{Fe}$ bestimmt werden kann.
 
 \subsection{Hall-Sonde}
