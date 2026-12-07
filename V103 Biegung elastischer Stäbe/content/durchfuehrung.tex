@@ -1,26 +1,70 @@
 \section{Durchführung}
-\label{sec:Durchführung}
+\label{sec:Durchfuehrung}
 
-Nicht jedes Protokoll muss in der Reihenfolge
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Auswertung
-  \item Diskussion
-\end{itemize}
-geschrieben werden.
-Wenn es der Versuch zu lässt, ist zum Beispiel auch Folgendes möglich:
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Material 1
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-  \item Material 2
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-\end{itemize}
+Untersucht wurden vier Stäbe: ein runder Aluminiumstab und ein runder Eisenstab mit einem Durchmesser von $\qty{1}{\centi\metre}$
+sowie ein Messing- und ein Kupferstab mit quadratischem Querschnitt und einer Kantenlänge von $\qty{1}{\centi\metre}$.
+Die Längen der Stäbe wurden gemessen und die Stäbe sowie das Gewicht mit einer Waage gewogen.
+
+\subsection{Messung der Durchbiegung}
+\label{sec:durchf_biegung}
+
+Die Apparatur besteht aus einem Rahmen mit einer Spannvorrichtung, in die ein Stab einseitig eingeklemmt werden kann,
+und zwei Auflagern, auf die ein Stab zweiseitig aufgelegt werden kann (siehe \autoref{fig:aufbau}).
+Über dem Stab verläuft eine Schiene mit Längenskala, auf der zwei Messuhren verschoben werden können.
+Der federnde Taststift der Messuhren liegt von oben auf dem Stab auf.
+Die Messuhren haben einen Messbereich von $\qty{10}{\milli\metre}$ und eine Skalenteilung von $\qty{0.01}{\milli\metre}$.
+Das Gewicht wird an einem Haken an den Stab gehängt.
+
+Da der Stab ohne Last nicht exakt gerade sein muss und die Schiene nicht exakt parallel zu ihm verlaufen muss,
+wurde jede Messreihe zweimal aufgenommen: zuerst an allen Messpunkten ohne Gewicht und anschließend an denselben Punkten mit Gewicht.
+Die Durchbiegung ergibt sich dann nach \autoref{eq:differenz} aus der Differenz der beiden Ablesungen.
+
+\paragraph{Einseitige Einspannung.}
+Der Aluminium- und der Eisenstab wurden nacheinander waagerecht in die Spannvorrichtung eingeklemmt.
+Das Gewicht mit einer Masse von $\qty{350}{\gram}$ wurde am freien Ende im Abstand $L = \qty{53.8}{\centi\metre}$ von der Einspannung angehängt.
+Gemessen wurde in Schritten von $\qty{3}{\centi\metre}$ von $x = \qty{3}{\centi\metre}$ bis $x = \qty{45}{\centi\metre}$,
+wobei $x$ der Abstand zur Einspannung ist.
+
+\paragraph{Zweiseitige Auflage.}
+Der Messing- und der Kupferstab wurden nacheinander auf die beiden Auflager gelegt.
+Der Abstand der Auflager betrug $L = \qty{55.2}{\centi\metre}$ beim Messingstab und $L = \qty{55.3}{\centi\metre}$ beim Kupferstab.
+Das Gewicht wurde in der Mitte zwischen den Auflagern angehängt.
+Mit den beiden Messuhren wurde gleichzeitig links und rechts vom Gewicht gemessen, jeweils in Schritten von etwa $\qty{2.5}{\centi\metre}$.
+
+\subsection{Messung der Schallgeschwindigkeit}
+\label{sec:durchf_schall}
+
+Für die Schallmessung wurde der jeweilige Stab in eine Kunststoffrinne auf einer Profilschiene gelegt (siehe \autoref{fig:aufbau_schall}).
+An einem Ende schlägt eine an einem Faden aufgehängte Stahlkugel gegen die Stirnfläche des Stabes und erzeugt so einen Schallimpuls.
+Am anderen Ende liegt ein Tonabnehmer an der Stirnfläche an, der beim Eintreffen des Impulses ein elektrisches Signal abgibt.
+Dieses Signal steuert einen Zähler mit einer Zeitbasis von $\qty{1}{\micro\second}$, dessen Anzeige die Laufzeit in Mikrosekunden angibt.
+Über einen Schalter am Zähler wurde eingestellt, dass die Laufzeit für zehn Hin- und Rückläufe des Impulses gemessen wird.
+Das Signal des Tonabnehmers konnte zusätzlich auf einem Oszilloskop beobachtet werden.
+Die Messung wurde für alle vier Stäbe jeweils fünfmal durchgeführt.
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/aufbau_einseitig.jpg}
+        \caption{Einseitige Einspannung (Eisenstab).}
+        \label{fig:aufbau_einseitig}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/aufbau_zweiseitig.jpg}
+        \caption{Zweiseitige Auflage (Kupferstab).}
+        \label{fig:aufbau_zweiseitig}
+    \end{subfigure}
+
+    \vspace{0.5em}
+    \begin{subfigure}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/aufbau_schall.jpg}
+        \caption{Apparatur zur Messung der Schallgeschwindigkeit.}
+        \label{fig:aufbau_schall}
+    \end{subfigure}
+    \caption{Die Versuchsaufbauten.}
+    \label{fig:aufbau}
+\end{figure}
