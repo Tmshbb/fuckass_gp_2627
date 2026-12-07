@@ -1,3 +1,12 @@
+\section{Zielsetzung}
+\label{sec:Zielsetzung}
+
+Ziel des Versuchs ist es, mit einer Drillachse die Trägheitsmomente verschiedener Körper zu bestimmen.
+Dazu werden zunächst die Winkelrichtgröße und das Eigenträgheitsmoment der Drillachse gemessen,
+wobei gleichzeitig der Satz von Steiner überprüft wird.
+Anschließend werden die Trägheitsmomente einer Kugel, eines Zylinders und einer Holzpuppe in zwei Haltungen bestimmt
+und mit theoretisch berechneten Werten verglichen.
+
 \section{Theorie}
 \label{sec:Theorie}
 
@@ -5,23 +14,20 @@ Das Trägheitsmoment $I$ ist bei Drehbewegungen das Analogon zur trägen Masse $
 Es beschreibt, wie stark sich ein Körper einer Änderung seiner Winkelgeschwindigkeit $\omega$ widersetzt,
 und verknüpft bei Drehung um eine feste Achse das wirkende Drehmoment $M$ mit der Winkelbeschleunigung über $M = I \cdot \dot{\omega}$.
 Das Trägheitsmoment einer Punktmasse $m$ im senkrechten Abstand $r$ zur Drehachse ist
-\begin{equation}
+\begin{equation*}
     I = m \cdot r^2 .
-    \label{eq:traegheit1}
-\end{equation}
+\end{equation*}
 Besteht ein Körper aus mehreren Massen $m_i$ mit den Abständen $r_i$ zur selben Drehachse, addieren sich die einzelnen Trägheitsmomente zu
-\begin{equation}
+\begin{equation*}
     I = \sum_i m_i \cdot r_i^2 .
-    \label{eq:traegheit2}
-\end{equation}
+\end{equation*}
 Für eine kontinuierliche Massenverteilung geht die Summe in das Integral
-\begin{equation}
+\begin{equation*}
     I = \int r^2 \dif{m} = \int r^2 \rho \dif{V}
-    \label{eq:traegheit3}
-\end{equation}
+\end{equation*}
 über. Dabei ist $r$ der Abstand des Massenelements $\dif{m}$ zur Drehachse und es wurde $\dif{m} = \rho \dif{V}$ mit der Dichte $\rho$ verwendet.
-Für geometrisch einfache, homogene Körper lassen sich so die Trägheitsmomente bezüglich einer Achse durch den Schwerpunkt berechnen.
-Für eine Vollkugel mit Radius $R$ ergibt sich \autoref{fig:koerper}
+Für geometrisch einfache, homogene Körper lassen sich so die Trägheitsmomente bezüglich einer Achse durch den Schwerpunkt berechnen
+(siehe \autoref{fig:koerper}). Für eine Vollkugel mit Radius $R$ ergibt sich
 \begin{equation}
     I_\text{Kugel} = \frac{2}{5} m R^2 .
     \label{eq:kugel}
@@ -38,7 +44,7 @@ Für einen Vollzylinder mit Radius $R$ und Höhe $h$ gilt um seine Symmetrieachs
     \label{fig:koerper}
 \end{figure}
 
-Ist das Trägheitsmoment $I_\text{S}$ bezüglich einer Achse durch den Schwerpunkt bekannt,
+\noindent Ist das Trägheitsmoment $I_\text{S}$ bezüglich einer Achse durch den Schwerpunkt bekannt,
 lässt sich das Trägheitsmoment bezüglich jeder dazu parallelen Achse im Abstand $a$ mit dem Satz von Steiner bestimmen:
 \begin{equation}
     I = I_\text{S} + m \cdot a^2 .
@@ -46,17 +52,15 @@ lässt sich das Trägheitsmoment bezüglich jeder dazu parallelen Achse im Absta
 \end{equation}
 Dabei ist $m$ die Gesamtmasse des Körpers.
 
-Greift eine Kraft $\vec{F}$ am Ort $\vec{r}$ relativ zur Drehachse an einem Körper an, wirkt das Drehmoment
-\begin{equation}
+\noindent Greift eine Kraft $\vec{F}$ am Ort $\vec{r}$ relativ zur Drehachse an einem Körper an, wirkt das Drehmoment
+\begin{equation*}
     \vec{M} = \vec{r} \times \vec{F} .
-    \label{eq:drehmoment}
-\end{equation}
+\end{equation*}
 In diesem Versuch ist der Körper über eine Spiralfeder mit einem Rahmen verbunden.
 Wird er um den Winkel $\varphi$ aus der Ruhelage ausgelenkt, erzeugt die Feder ein rücktreibendes Drehmoment
-\begin{equation}
+\begin{equation*}
     M = - D \cdot \varphi ,
-    \label{eq:rueckstell}
-\end{equation}
+\end{equation*}
 mit der Winkelrichtgröße $D$.
 Da das Rückstellmoment linear im Winkel ist, führt das System bei vernachlässigbarer Reibung harmonische Drehschwingungen mit der Periodendauer
 \begin{equation}
@@ -66,7 +70,7 @@ Da das Rückstellmoment linear im Winkel ist, führt das System bei vernachläss
 aus. Das Trägheitsmoment $I$ setzt sich dabei aus dem Trägheitsmoment $I_\text{K}$ des eingespannten Körpers
 und dem Eigenträgheitsmoment $I_\text{D}$ der Drillachse zusammen, $I = I_\text{K} + I_\text{D}$.
 
-Die Winkelrichtgröße wird statisch bestimmt. Steht die Kraft $F$ senkrecht auf dem Hebelarm $r$,
+\noindent Die Winkelrichtgröße wird statisch bestimmt. Steht die Kraft $F$ senkrecht auf dem Hebelarm $r$,
 gilt im Gleichgewicht $F \cdot r = D \cdot \varphi$ und damit
 \begin{equation}
     D = \frac{F \cdot r}{\varphi} ,
@@ -74,44 +78,43 @@ gilt im Gleichgewicht $F \cdot r = D \cdot \varphi$ und damit
 \end{equation}
 wobei $\varphi$ im Bogenmaß einzusetzen ist.
 
-Zur Bestimmung von $I_\text{D}$ wird ein Stab mit zwei gleichen Gewichten der Gesamtmasse $m_\text{G}$
-symmetrisch im Abstand $a$ zur Drehachse auf die Drillachse gesteckt.
-Die Gewichte werden als Punktmassen genähert und das Trägheitsmoment des Stabes wird vernachlässigt.
-Mit \autoref{eq:traegheit1} und \autoref{eq:periodendauer} ergibt sich dann
+\noindent Zur Bestimmung von $I_\text{D}$ wird ein Stab der Masse $m_\text{S}$ und Länge $l_\text{S}$ waagerecht auf die Drillachse gesteckt.
+Auf ihm sitzen zwei gleiche zylindrische Gewichte der Masse $m_\text{G}$, deren Schwerpunkte symmetrisch im Abstand $a$ zur Drehachse liegen.
+Neben dem Stab trägt jedes Gewicht mit seinem Eigenträgheitsmoment $I_\text{G,S}$ um die eigene Schwerpunktsachse
+und dem Steiner-Anteil $m_\text{G} a^2$ nach \autoref{eq:steiner} bei.
+Da die Symmetrieachse der Gewichte senkrecht zur Drehachse liegt, folgt $I_\text{G,S}$ aus \autoref{eq:zylinder_quer},
+für einen durchbohrten Zylinder mit Außenradius $R_\text{a}$ und Innenradius $R_\text{i}$ ist $R^2$ dabei durch $R_\text{a}^2 + R_\text{i}^2$ zu ersetzen.
+Mit dem Trägheitsmoment des Stabes $I_\text{Stab} = \frac{1}{12} m_\text{S} l_\text{S}^2$ und \autoref{eq:periodendauer} ergibt sich
 \begin{equation}
-    T^2 = \frac{4\pi^2}{D} \, I_\text{D} + \frac{4\pi^2 m_\text{G}}{D} \cdot a^2 .
+    T^2 = \frac{4\pi^2}{D} \left( I_\text{D} + I_\text{Stab} + 2 I_\text{G,S} \right) + \frac{8\pi^2 m_\text{G}}{D} \cdot a^2 .
     \label{eq:T2a2}
 \end{equation}
-\autoref{eq:T2a2} ist linear in $a^2$. Aus einer linearen Regression $T^2 = s \cdot a^2 + t$ folgt aus dem Achsenabschnitt
-\begin{equation}
-    I_\text{D} = \frac{t \cdot D}{4\pi^2} .
-    \label{eq:ID}
-\end{equation}
-
+\autoref{eq:T2a2} ist linear in $a^2$. Aus dem Achsenabschnitt $t$ einer linearen Regression $T^2 = s \cdot a^2 + t$ folgt
+\begin{equation*}
+    I_\text{D} = \frac{t \cdot D}{4\pi^2} - I_\text{Stab} - 2 I_\text{G,S} .
+\end{equation*}
 Sind $D$ und $I_\text{D}$ bekannt, folgt das Trägheitsmoment eines eingespannten Körpers aus seiner Periodendauer zu
-\begin{equation}
-    I_\text{K} = \frac{T^2 \cdot D}{4\pi^2} - I_\text{D} .
-    \label{eq:IK}
-\end{equation}
+\begin{equation*}
+    I_\text{K} = \frac{T^2 \cdot D}{4\pi^2} - I_\text{D}
+\end{equation*}
+und kann für die Kugel und den Zylinder mit \autoref{eq:kugel} bzw. \autoref{eq:zylinder_laengs} verglichen werden.
 
 \subsection{Modell der Puppe}
 \label{sec:puppe}
 
-Für den Vergleich mit dem gemessenen Trägheitsmoment wird die Puppe durch einfache homogene Körper genähert:
-Rumpf, Arme und Beine als Zylinder und der Kopf als Vollkugel.
+Für den Vergleich mit dem gemessenen Trägheitsmoment wird die Puppe durch homogene Zylinder für Kopf, Rumpf, Arme und Beine genähert.
 Da nur die Gesamtmasse $m_\text{ges}$ der Puppe bekannt ist, wird eine homogene Dichte
 $\rho = m_\text{ges} / V_\text{ges}$ angenommen. Die Masse eines Körperteils folgt dann aus seinem Volumen zu
-\begin{equation}
-    m_i = \rho \cdot V_i \qquad \text{mit} \qquad V_\text{Zyl} = \pi R^2 h , \quad V_\text{Kugel} = \frac{4}{3} \pi R^3 .
-    \label{eq:masse_teil}
-\end{equation}
-Rumpf und Kopf liegen auf der Drehachse, sodass \autoref{eq:zylinder_laengs} bzw. \autoref{eq:kugel} direkt gelten.
+\begin{equation*}
+    m_i = \rho \cdot V_i \qquad \text{mit} \qquad V_i = \pi R_i^2 h_i .
+\end{equation*}
+Rumpf und Kopf liegen auf der Drehachse, sodass für sie \autoref{eq:zylinder_laengs} direkt gilt.
 Arme und Beine liegen außerhalb der Drehachse und sind je nach Haltung um einen Winkel $\alpha_i$
 gegen die Drehachse geneigt. Für einen Zylinder, dessen Symmetrieachse den Winkel $\alpha_i$ mit der Drehachse einschließt, gilt
-\begin{equation}
+mit \autoref{eq:zylinder_laengs} und \autoref{eq:zylinder_quer}
+\begin{equation*}
     I_i = I_{\text{Zyl},\parallel} \cos^2\alpha_i + I_{\text{Zyl},\perp} \sin^2\alpha_i + m_i a_i^2 ,
-    \label{eq:zylinder_schraeg}
-\end{equation}
+\end{equation*}
 wobei $a_i$ der Abstand des Schwerpunkts des Körperteils zur Drehachse ist und der letzte Term dem Steiner-Anteil nach \autoref{eq:steiner} entspricht.
 Für am Körper anliegende Gliedmaßen ist $\alpha_i = 0$, für waagerecht ausgestreckte $\alpha_i = 90^\circ$.
 Da die Gliedmaßen symmetrisch zur Drehachse angeordnet sind, tragen linker und rechter Arm bzw. linkes und rechtes Bein jeweils gleich bei.
