@@ -1,13 +1,28 @@
 \section{Durchführung}
 \label{sec:Durchfuehrung}
 
-Für alle Messungen wurde ein RC-Glied in einem Schaltkasten verwendet, das an einen Funktionsgenerator angeschlossen wurde.
-Die Spannungen wurden mit einem Zweikanal-Oszilloskop dargestellt und abgelesen.
+\subsection{Aufbau}
+\label{sec:aufbau}
+
+Als Spannungsquelle diente ein Funktionsgenerator (HAMEG HM8030-6), der Sinus-, Dreieck- und Rechteckspannungen liefert
+und einen Innenwiderstand von $R_\text{i} = \qty{50}{\ohm}$ hat.
+Neben dem Generator war ein Modul angebracht, das ein RC-Glied enthielt und über einen Schalter als Tief- oder Hochpass geschaltet werden konnte.
+Für alle Messungen wurde es als Tiefpass verwendet, sodass am Ausgang die Kondensatorspannung $U_C$ anliegt.
+Die Generatorspannung wurde über ein T-Stück gleichzeitig an den Eingang des RC-Glieds und an Kanal~I
+eines analogen Zweikanal-Oszilloskops (HAMEG HM303-6) gelegt, die Kondensatorspannung an Kanal~II (\autoref{fig:aufbau}).
+Alle Spannungen und Zeiten wurden am Bildschirm des Oszilloskops abgelesen.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/aufbau.jpg}
+    \caption{Versuchsaufbau mit Funktionsgenerator und RC-Glied (links) und Oszilloskop (rechts).}
+    \label{fig:aufbau}
+\end{figure}
 
 \subsection{Bestimmung der Zeitkonstante}
 \label{sec:durchf_zeitkonstante}
 
-Die Schaltung wurde nach \autoref{fig:schaltung_3} aufgebaut.
+Die Schaltung entspricht \autoref{fig:schaltung_3}.
 Am Generator wurde eine Rechteckspannung mit der Frequenz $f = \qty{1633}{\hertz}$ eingestellt,
 sodass auf dem Oszilloskop abwechselnd die Auf- und Entladekurve des Kondensators zu sehen war.
 Das Oszilloskop wurde auf $\qty{2}{\volt}$ und $\qty{50}{\micro\second}$ pro Skalenteil eingestellt,
@@ -25,10 +40,9 @@ Daraus wird die Zeitkonstante nach \autoref{eq:entladung} bestimmt.
 \subsection{Amplitude und Phasenverschiebung}
 \label{sec:durchf_amplitude}
 
-Für die Messung von Amplitude und Phasenverschiebung wurde die Schaltung nach \autoref{fig:schaltung_5} aufgebaut.
+Für die Messung von Amplitude und Phasenverschiebung entspricht die Schaltung \autoref{fig:schaltung_5}.
 Am Generator wurde eine Sinusspannung mit der Amplitude $U_0 = \qty{5}{\volt}$ eingestellt.
-Die Generatorspannung lag an dem einen, die Kondensatorspannung an dem anderen Kanal des Oszilloskops an.
-Die Frequenz wurde in 20 Schritten von $\qty{99.5}{\hertz}$ bis $\qty{100}{\kilo\hertz}$ erhöht, also über drei Zehnerpotenzen.
+Gemessen wurde bei 20 Frequenzen von $\qty{99.5}{\hertz}$ bis $\qty{100}{\kilo\hertz}$, also über drei Zehnerpotenzen, wobei jede Frequenz etwa das 1,4-Fache der vorherigen war.
 Bei jeder Frequenz wurden die Amplitude $A$ der Kondensatorspannung und der zeitliche Abstand $a$ der Nulldurchgänge beider Spannungen abgelesen.
 Zur Kontrolle wurde auch $U_0$ bei jeder Frequenz abgelesen, es blieb konstant bei $\qty{5}{\volt}$.
 Aus $a$ und $f$ ergibt sich die Phasenverschiebung nach \autoref{eq:phasenmessung}.
@@ -39,3 +53,11 @@ Aus $a$ und $f$ ergibt sich die Phasenverschiebung nach \autoref{eq:phasenmessun
     \caption{Schaltung zur Messung von Amplitude und Phasenverschiebung mit einem Zweikanal-Oszilloskop~\cite{V353}.}
     \label{fig:schaltung_5}
 \end{figure}
+
+\subsection{Der RC-Kreis als Integrator}
+\label{sec:durchf_integrator}
+
+Mit derselben Schaltung wurde eine Frequenz von etwa $\qty{11}{\kilo\hertz}$ eingestellt, für die $\omega \gg 1/RC$ gilt.
+Nacheinander wurden eine Sinus-, eine Dreieck- und eine Rechteckspannung an das RC-Glied gelegt,
+und Generator- und Kondensatorspannung wurden gemeinsam auf dem Oszilloskop dargestellt.
+Die Oszillogramme wurden fotografiert, um sie mit \autoref{eq:integrator} zu vergleichen.
