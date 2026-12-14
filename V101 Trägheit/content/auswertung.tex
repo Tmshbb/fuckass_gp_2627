@@ -94,7 +94,7 @@ Einsetzen in die Schwingungsdauer $T = 2\pi\sqrt{I/D}$ liefert den linearen Zusa
 \begin{equation}
 	T^2(a^2) = \frac{4\pi^2}{D}\left(I_D + I_s + 2 m a^2\right) = \underbrace{\frac{8\pi^2 m}{D}}_{s} \cdot a^2 + \underbrace{\frac{4\pi^2 (I_D + I_s)}{D}}_{t}.
 \end{equation}
-Mithilfe einer linearen Ausgleichsrechnung der Form $y = s \cdot x + t$ ($x = a^2$, $y = \bar{T}^2$) über die Python-Bibliothek SciPy \cite{scipy} ergeben sich die Steigung $s = (813 \pm 20)\,\unit{\second\squared\per\meter\squared}$ sowie der Achsenabschnitt $t = (5{,}91 \pm 0{,}74)\,\unit{\second\squared}$.
+Mithilfe einer linearen Ausgleichsrechnung über den geometrischen Abhängigkeitsfaktor via der Python-Bibliothek SciPy \cite{scipy} ergibt sich 
 
 Aus dem Achsenabschnitt $t$, der zuvor bestimmten Winkelrichtgröße $D = (0{,}0241 \pm 0{,}0009)\,\unit{\newton\meter\per\radian}$ und dem Stabträgheitsmoment $I_s$ berechnet sich das Eigenträgheitsmoment $I_D$ der Drillachse inklusive Gauß'scher Fehlerfortpflanzung über
 \begin{equation}
