@@ -1,4 +1,95 @@
+\section{Zielsetzung}
+\label{sec:Zielsetzung}
+
+In diesem Versuch werden die Eigenschaften eines RC-Kreises untersucht.
+Dazu wird die Zeitkonstante $RC$ aus der Entladekurve des Kondensators bestimmt.
+Außerdem werden die Amplitude der Kondensatorspannung und ihre Phasenverschiebung gegenüber der Generatorspannung
+in Abhängigkeit von der Frequenz gemessen und daraus ebenfalls die Zeitkonstante bestimmt.
+
 \section{Theorie}
 \label{sec:Theorie}
-hi
-\cite{sample}
+
+Wird ein System durch eine Änderung der äußeren Bedingungen, hier der Spannungsversorgung, aus seinem Ausgangszustand gebracht
+und kehrt es danach nicht-oszillatorisch in einen Gleichgewichtszustand zurück, spricht man von Relaxation~\cite{V353}.
+Ein Beispiel ist das Auf- und Entladen eines Kondensators über einen Widerstand.
+Mit der Schaltung in \autoref{fig:schaltung_1} lässt sich dieser Vorgang beobachten.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/schaltung_1.png}
+    \caption{RC-Kreis, in dem der Kondensator in Schalterstellung 1 entladen und in Stellung 2 aufgeladen wird~\cite{V353}.}
+    \label{fig:schaltung_1}
+\end{figure}
+
+\subsection{Auf- und Entladung eines Kondensators}
+\label{sec:entladung}
+
+Trägt ein Kondensator der Kapazität $C$ die Ladung $Q$, liegt an ihm die Spannung
+\begin{equation*}
+    U_C = \frac{Q}{C} .
+\end{equation*}
+In Schalterstellung 1 treibt diese Spannung nach dem ohmschen Gesetz den Strom $I = U_C / R$ durch den Widerstand $R$,
+sodass sich der Kondensator entlädt. Nach unendlich langer Zeit ist er vollständig entladen, und für die Ladung gilt
+\begin{equation*}
+    Q(t) = Q(0) \exp\left( -\frac{t}{RC} \right) .
+\end{equation*}
+Wird der ungeladene Kondensator in Stellung 2 über $R$ an die Spannung $U_0$ angeschlossen, lädt er sich nach
+\begin{equation*}
+    Q(t) = C U_0 \left( 1 - \exp\left( -\frac{t}{RC} \right) \right)
+\end{equation*}
+auf. Die Zeitkonstante $RC$ wird durch den Widerstand und die Kapazität festgelegt
+und gibt an, wie schnell sich das System seinem Endzustand annähert:
+Nach der Zeit $t = RC$ ist die Ladung beim Entladen auf $1/e \approx \num{0.368}$ ihres Anfangswertes gesunken.
+Da $U_C$ proportional zu $Q$ ist, gilt beim Entladen
+\begin{equation}
+    \ln\left( \frac{U_C(t)}{U_C(0)} \right) = -\frac{1}{RC} \cdot t .
+    \label{eq:entladung}
+\end{equation}
+Die Zeitkonstante ergibt sich also aus der Steigung einer linearen Regression von $\ln(U_C)$ gegen $t$.
+Hat die Spannungsquelle einen Innenwiderstand $R_\text{i}$, liegt dieser in Reihe mit $R$,
+sodass statt $RC$ die Zeitkonstante $(R + R_\text{i}) C$ gemessen wird.
+
+\subsection{RC-Kreis bei periodischer Anregung}
+\label{sec:periodisch}
+
+Wird der RC-Kreis wie in \autoref{fig:schaltung_2} mit der Wechselspannung $U(t) = U_0 \cos(\omega t)$ mit $\omega = 2 \pi f$ betrieben,
+hängt sein Verhalten von der Frequenz ab.
+Für $\omega \ll 1/RC$ kann sich der Kondensator in jeder Halbperiode fast vollständig umladen, und $U_C(t)$ folgt praktisch der Generatorspannung.
+Mit steigender Frequenz bleibt die Umladung immer weiter hinter $U(t)$ zurück.
+Mit dem Ansatz $U_C(t) = A(\omega) \cos(\omega t + \varphi(\omega))$ ergeben sich die Phasenverschiebung und die Amplitude
+\begin{align}
+    \varphi(\omega) &= \arctan(-\omega R C) , \label{eq:phase} \\
+    A(\omega) &= \frac{U_0}{\sqrt{1 + \omega^2 R^2 C^2}} . \label{eq:amplitude}
+\end{align}
+Die Kondensatorspannung eilt der Generatorspannung also nach.
+Der Betrag der Phasenverschiebung steigt von $0$ für $\omega \ll 1/RC$ bis auf $\pi/2$ für $\omega \gg 1/RC$,
+während die Amplitude von $U_0$ gegen null geht.
+Bei $\omega = 1/RC$ ist $|\varphi| = \pi/4$ und $A = U_0/\sqrt{2}$.
+Da hohe Frequenzen abgeschwächt werden, wirkt der RC-Kreis als Tiefpass.
+Aus \autoref{eq:phase} und \autoref{eq:amplitude} folgt außerdem der Zusammenhang
+\begin{equation}
+    \frac{A(\varphi)}{U_0} = \cos(\varphi)
+    \label{eq:polar}
+\end{equation}
+zwischen relativer Amplitude und Phasenverschiebung.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/schaltung_2.png}
+    \caption{RC-Kreis bei Anregung durch eine Wechselspannung~\cite{V353}.}
+    \label{fig:schaltung_2}
+\end{figure}
+
+\noindent Werden Generator- und Kondensatorspannung gleichzeitig auf einem Oszilloskop dargestellt (\autoref{fig:phasenmessung}),
+lässt sich die Phasenverschiebung aus dem zeitlichen Abstand $a$ der Nulldurchgänge und der Periodendauer $b = T = 1/f$ bestimmen:
+\begin{equation}
+    \varphi = 2 \pi \frac{a}{b} = 2 \pi a f .
+    \label{eq:phasenmessung}
+\end{equation}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/phasenmessung.png}
+    \caption{Bestimmung der Phasenverschiebung aus dem Abstand $a$ der Nulldurchgänge und der Periodendauer $b = T$~\cite{V353}.}
+    \label{fig:phasenmessung}
+\end{figure}
