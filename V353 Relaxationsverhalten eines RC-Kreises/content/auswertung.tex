@@ -1,31 +1,219 @@
 \section{Auswertung}
 \label{sec:Auswertung}
 
-\begin{figure}
-  \centering
-  \includegraphics{plot.pdf}
-  \caption{Plot.}
-  \label{fig:plot}
-\end{figure}
+\subsection{Bestimmung der Zeitkonstante eines RC-Gliedes}
 
-\begin{table}
-  \centering
-  \caption{Eine Beispieltabelle mit Messdaten.}
-  \label{tab:tabelle}
-  \sisetup{table-format=1.1, per-mode=reciprocal}
-  \begin{tblr}{
-      colspec = {S[table-format=3.0] S[table-format=2.1] S},
-      row{1} = {guard, mode=math},
-      vline{4} = {2}{-}{text=\clap{$\pm$}},
-    }
-    \toprule
-    U \mathbin{/} \unit{\volt} & I \mathbin{/} \unit{\micro\ampere} & \SetCell[c=2]{c} N \mathbin{/} \unit{\per\second} & \\
-    \midrule
-    360 & 0.1 & 98.3 & 0.9 \\
-    400 & 0.2 & 99.8 & 1.0 \\
-    420 & 0.2 & 99.1 & 0.9 \\
-    \bottomrule
-  \end{tblr}
+Zur Bestimmung der Zeitkonstante des RC-Gliedes wurde die Kondensatorspannung bei konstanter Frequenz
+\begin{equation*}
+	f = 1633\unit{\hertz}
+\end{equation*}
+an unterschiedlichen Zeitpunkten über ein Oszilloskop ermittelt und in \autoref{tab:entladekurve} festgehalten. 
+Die Ableseunsicherheit am Oszilloskop wird mit $\Delta \mathrm{Div}_t = 0,1\,\mathrm{Div}$ ($\sigma_t = \qty{5}{\micro\second}$) sowie $\Delta \mathrm{Div}_U = 0,1\,\mathrm{Div}$ ($\sigma_U = \qty{0,2}{\volt}$) abgeschätzt.
+Die Werte sind in \autoref{fig:entladekurve} dargestellt.
+
+\begin{table}[H]
+	\centering
+	\caption{Spannung des Kondensators bei Entladung mit $f = 1633\unit{\hertz}$.}
+	\label{tab:entladekurve}
+	\begin{tblr}{
+			colspec = {S[table-format=3.0] S[table-format=1.2]},
+			row{1}  = {guard, font=\bfseries},
+		}
+		\toprule
+		$t$ / $\unit{\micro\second}$ & $U_C$ / $\unit{\volt}$ \\
+		\midrule
+		0 & 11.20 \\
+		20 &  9.80 \\
+		40 &  8.60 \\
+		60 &  7.60 \\
+		80 &  6.70 \\
+		100 &  6.00 \\
+		120 &  5.40 \\
+		140 &  4.80 \\
+		160 &  4.40 \\
+		180 &  3.80 \\
+		200 &  3.60 \\
+		220 &  3.40 \\
+		240 &  3.20 \\
+		260 &  2.80 \\
+		280 &  2.60 \\
+		300 &  2.22 \\
+		\bottomrule
+	\end{tblr}
 \end{table}
 
-Siehe \autoref{fig:plot} und \autoref{tab:tabelle}!
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{build/v353_entladekurve.pdf}
+	\caption{Halblogarithmische Darstellung der Entladekurve des Kondensators mit den Werten aus \autoref{tab:entladekurve} und Ausgleichsrechnung.}
+	\label{fig:entladekurve}
+\end{figure}
+
+Mithilfe einer linearen Ausgleichsrechnung nach \autoref{eq:entladung} über die Python-Bibliothek SciPy \cite{scipy} ergibt sich:
+\begin{equation*}
+	RC = \tau_1 = (186,1\pm5,0)\unit{\micro\second}
+\end{equation*}
+
+\subsection{Frequenzabhängigkeit der Kondensatorspannungsamplitude}
+
+Zur Untersuchung der Frequenz wurde das $RC$-Glied mit einer sinusförmigen Generatorspannung der Amplitude
+\begin{equation*}
+	U_0 = \qty{5}{\volt}
+\end{equation*}
+angeregt und die Kondensatorspannungsamplitude $A(\nu)$ gemessen. Die Messwerte sowie das normierte Amplitudenverhältnis $A(\nu)/U_0$ sind in \autoref{tab:amplitude_frequenz} aufgeführt und in \autoref{fig:amplitude_frequenz} halblogarithmisch dargestellt.
+
+\begin{table}[H]
+	\centering
+	\caption{Messwerte der Kondensatorspannungsamplitude $A$ bei $U_0 = \qty{5}{\volt}$ in Abhängigkeit von der Frequenz $\nu$.}
+	\label{tab:amplitude_frequenz}
+	\begin{tblr}{
+			colspec = {S[table-format=6.1] S[table-format=1.3] S[table-format=1.3]},
+			row{1}  = {guard, font=\bfseries},
+		}
+		\toprule
+		{$\nu$ / \unit{\hertz}} & {$A$ / \unit{\volt}} & {$A / U_0$} \\
+		\midrule
+		99.5 & 5.000 & 1.000 \\
+		140.0 & 5.000 & 1.000 \\
+		200.0 & 4.900 & 0.980 \\
+		300.0 & 4.900 & 0.980 \\
+		430.0 & 4.800 & 0.960 \\
+		615.0 & 4.200 & 0.840 \\
+		885.0 & 3.800 & 0.760 \\
+		1275.0 & 3.300 & 0.660 \\
+		1830.0 & 2.600 & 0.520 \\
+		2635.0 & 2.000 & 0.400 \\
+		3790.0 & 1.500 & 0.300 \\
+		5450.0 & 1.000 & 0.200 \\
+		7850.0 & 0.725 & 0.145 \\
+		11290.0 & 1.000 & 0.200 \\
+		16240.0 & 0.640 & 0.128 \\
+		23360.0 & 0.480 & 0.096 \\
+		33600.0 & 0.340 & 0.068 \\
+		48330.0 & 0.230 & 0.046 \\
+		69500.0 & 0.160 & 0.032 \\
+		100000.0 & 0.115 & 0.023 \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{build/v353_amplitude_frequenz.pdf}
+	\caption{Halblogarithmische Darstellung von $A(\nu)/U_0$ über der Frequenz $\nu$ inklusive nicht-linearer Ausgleichskurve.}
+	\label{fig:amplitude_frequenz}
+\end{figure}
+
+Durch nicht-lineare Ausgleichsrechnung auf Basis von \autoref{eq:amplitude} mit $\omega = 2\pi\nu$ und $\tau = RC$ in der Form
+\begin{equation*}
+	\frac{A(\nu)}{U_0} = \frac{1}{\sqrt{1 + (2\pi\nu\tau)^2}}
+\end{equation*}
+via der Python-Bibliothek SciPy \cite{scipy} ergibt sich die Zeitkonstante
+\begin{equation*}
+	\tau_2 = (139,0\pm5,6) \unit{\micro\second}
+\end{equation*}
+Beim Vergleich mit $\tau_1$ sowie dem Generatorinnenwiderstand $R_i = \qty{600}{\ohm}$ ist zu beachten, dass $R_i$ in Reihe zum Vorwiderstand $R$ liegt und somit den Gesamtwiderstand auf $R_{\text{ges}} = R + R_i$ erhöht.
+Wenn nun $\tau_2$ mit $\tau_1$ verglichen wird, zeigt sich eine systematische Abweichung von $\Delta\tau_{1,2} = (47,1\pm7,5)\unit{\micro\second}$.
+
+\subsection{Frequenzabhängigkeit der Phasenverschiebung}
+
+Es wurde die Phasenverschiebung $\varphi(\nu)$ zwischen Generator- und Kondensatorspannung in Abhängigkeit von der Frequenz $\nu$ sowie dem zeitlichen Abstand $a$ der Nulldurchgänge über \autoref{eq:phasenmessung} bestimmt. Die Messwerte sind in \autoref{tab:phase_frequenz} zusammengestellt und in \autoref{fig:phase_frequenz} halblogarithmisch aufgetragen.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Gemessener zeitlicher Abstand $a$ der Nulldurchgänge und daraus bestimmte Phasenverschiebung $\varphi$ in Abhängigkeit der Frequenz $\nu$.}
+	\label{tab:phase_frequenz}
+	\begin{tblr}{
+			colspec = {S[table-format=6.0] S[table-format=3.1] S[table-format=1.5]},
+			row{1}  = {guard, font=\bfseries},
+		}
+		\toprule
+		{$\nu$ / \unit{\hertz}} & {$a$ / \unit{\micro\second}} & {$\varphi$ / \unit{\radian}} \\
+		\midrule
+		300 & 150.0 & 0.28274 \\
+		430 & 150.0 & 0.40527 \\
+		615 & 120.0 & 0.46370 \\
+		885 & 120.0 & 0.66727 \\
+		1275 & 100.0 & 0.80111 \\
+		1830 &  90.0 & 1.03484 \\
+		2635 &  65.0 & 1.07619 \\
+		3790 &  52.5 & 1.25020 \\
+		5450 &  40.0 & 1.36973 \\
+		7850 &  28.0 & 1.38104 \\
+		11290 &  21.0 & 1.48968 \\
+		16240 &  15.0 & 1.53058 \\
+		23360 &  10.0 & 1.46779 \\
+		33600 &   7.0 & 1.47781 \\
+		48330 &   5.0 & 1.51833 \\
+		69500 &   3.4 & 1.48472 \\
+		100000 &   2.4 & 1.50796 \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.85\textwidth]{build/v353_phase_frequenz.pdf}
+	\caption{Halblogarithmische Darstellung der Phasenverschiebung $\varphi(\nu)$ über der Frequenz $\nu$ mit nicht-linearer Ausgleichskurve.}
+	\label{fig:phase_frequenz}
+\end{figure}
+
+Mit dem nicht-linearen Modell nach \autoref{eq:phase} für den Betrag der Phasenverschiebung in der Form
+\begin{equation*}
+	\varphi(\nu) = \arctan(2\pi\nu\tau),
+\end{equation*}
+via der Python-Bibliothek SciPy \cite{scipy} lässt sich eine weitere Zeitkonstante
+\begin{equation*}
+	\tau_3 = (134,6\pm5,1) \unit{\micro\second}
+\end{equation*}
+bestimmen und mit $\tau_1$ sowie $\tau_2$ unter Berücksichtigung von $R_i = \qty{600}{\ohm}$ vergleichen. Dabei zeigt sich eine systematische Abweichung von $\Delta\tau_{1,3} = (51,5\pm7,1)\unit{\micro\second}$ sowie $\Delta\tau_{2,3} = (4,4\pm7,6)\unit{\micro\second}$.
+
+\subsection{Betrieb des \texorpdfstring{$RC$}{RC}-Kreises als Integrator}
+
+Für einen in Reihe geschalteten $RC$-Kreis mit Eingangsspannung $U_e(t)$ und am Kondensator abgegriffener Ausgangsspannung $U_C(t)$ lautet die Maschengleichung
+\begin{equation*}
+	U_e(t) = R\,I(t) + U_C(t) = RC\,\frac{\mathrm{d}U_C(t)}{\mathrm{d}t} + U_C(t).
+\end{equation*}
+Wird die Frequenz des Eingangssignals so hoch gewählt, dass $\omega RC \gg 1$ bzw. $RC\,\left|\frac{\mathrm{d}U_C}{\mathrm{d}t}\right| \gg |U_C(t)|$ gilt, fällt nahezu die gesamte Eingangsspannung am Widerstand $R$ ab ($U_C(t) \ll U_e(t)$). Unter dieser Voraussetzung vereinfacht sich die Differentialgleichung zu
+\begin{equation*}
+	U_e(t) \approx RC\,\frac{\mathrm{d}U_C(t)}{\mathrm{d}t}
+	\quad \Longleftrightarrow \quad
+	U_C(t) \approx \frac{1}{RC} \int U_e(t)\,\mathrm{d}t,
+\end{equation*}
+sodass die Kondensatorspannung proportional zum Zeitintegral der Eingangsspannung ist.
+
+Zur experimentellen Überprüfung wurden nacheinander eine Rechteck-, Sinus- und Dreieckspannung auf das $RC$-Glied gegeben und zusammen mit dem jeweils integrierten Ausgangssignal am Zweikanal-Oszilloskop dargestellt (siehe \autoref{fig:integrator_rechteck}, \autoref{fig:integrator_sinus} und \autoref{fig:integrator_dreieck}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.75\textwidth]{images/v353_integrator_linear.jpg}
+	\caption{Integration einer Rechteckspannung.}
+	\label{fig:integrator_rechteck}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.75\textwidth]{images/v353_integrator_parabel.jpg}
+	\caption{Integration einer Sinusspannung.}
+	\label{fig:integrator_sinus}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.75\textwidth]{images/v353_integrator_dreieck.jpg}
+	\caption{Integration einer Dreieckspannung.}
+	\label{fig:integrator_dreieck}
+\end{figure}
+
+Die Oszillogramme bestätigen das erwartete Integrationsverhalten. Die stückweise konstante Rechteckspannung wird in eine dreieckförmige Rampe überführt (\autoref{fig:integrator_rechteck}), die Sinusspannung erfährt eine Phasenverschiebung um nahezu $\pi/2$ bei gleichbleibender Kurvenform (\autoref{fig:integrator_sinus}), und die linearen Flanken der Dreieckspannung werden zu Parabelbögen integriert (\autoref{fig:integrator_dreieck}). Abweichungen von der idealen Integralform entstehen vor allem dadurch, dass die Bedingung $\omega RC \gg 1$ bei endlich gewählter Frequenz nur näherungsweise erfüllt ist.
+
+\subsection{Polardarstellung der Relativamplitude in Abhängigkeit von der Phase}
+
+Mit der zuvor bestimmten Zeitkonstante $\tau = RC$ sowie dem Zusammenhang aus \autoref{eq:polar} lassen sich die theoretische Relativamplitude $A(\omega)/U_0$ und die Phase $\varphi(\omega)$ über die Frequenz verknüpfen und gemeinsam mit ausgewählten Messwertepaaren $\{A(\omega_i)/U_0,\, \varphi(\omega_i)\}$ in einem Polardiagramm darstellen (siehe \autoref{fig:polar_amplitude_phase}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.75\textwidth]{build/v353_polar_amplitude_phase.pdf}
+	\caption{Polardiagramm der Relativamplitude $A(\omega)/U_0$ über der Phase $\varphi$ mit theoretischer Kurve und Messwertepaaren $\{A(\omega_i)/U_0, \varphi(\omega_i)\}$.}
+	\label{fig:polar_amplitude_phase}
+\end{figure}
