@@ -5,6 +5,7 @@ In diesem Versuch werden die Eigenschaften eines RC-Kreises untersucht.
 Dazu wird die Zeitkonstante $RC$ aus der Entladekurve des Kondensators bestimmt.
 Außerdem werden die Amplitude der Kondensatorspannung und ihre Phasenverschiebung gegenüber der Generatorspannung
 in Abhängigkeit von der Frequenz gemessen und daraus ebenfalls die Zeitkonstante bestimmt.
+Zuletzt wird gezeigt, dass der RC-Kreis bei hohen Frequenzen als Integrator arbeitet.
 
 \section{Theorie}
 \label{sec:Theorie}
@@ -93,3 +94,16 @@ lässt sich die Phasenverschiebung aus dem zeitlichen Abstand $a$ der Nulldurchg
     \caption{Bestimmung der Phasenverschiebung aus dem Abstand $a$ der Nulldurchgänge und der Periodendauer $b = T$~\cite{V353}.}
     \label{fig:phasenmessung}
 \end{figure}
+
+\subsection{Der RC-Kreis als Integrator}
+\label{sec:integrator}
+
+Für $\omega \gg 1/RC$ ist die Kondensatorspannung klein gegen die Generatorspannung, $U_C \ll U$.
+Dann fällt fast die gesamte Spannung am Widerstand ab, und es gilt näherungsweise $U(t) = RC \, \dif{U_C} / \dif{t}$, also
+\begin{equation}
+    U_C(t) = \frac{1}{RC} \int_0^t U(t') \dif{t'} .
+    \label{eq:integrator}
+\end{equation}
+Die Kondensatorspannung ist dann bis auf den Faktor $1/RC$ das Integral der Generatorspannung.
+Aus einer Rechteckspannung wird so eine Dreieckspannung, aus einer Dreieckspannung eine Folge von Parabelbögen
+und aus einer sinusförmigen Spannung wieder eine sinusförmige, die um $\pi/2$ phasenverschoben ist.
