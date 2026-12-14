@@ -1,26 +1,41 @@
 \section{Durchführung}
-\label{sec:Durchführung}
+\label{sec:Durchfuehrung}
 
-Nicht jedes Protokoll muss in der Reihenfolge
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Auswertung
-  \item Diskussion
-\end{itemize}
-geschrieben werden.
-Wenn es der Versuch zu lässt, ist zum Beispiel auch Folgendes möglich:
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Material 1
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-  \item Material 2
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-\end{itemize}
+Für alle Messungen wurde ein RC-Glied in einem Schaltkasten verwendet, das an einen Funktionsgenerator angeschlossen wurde.
+Die Spannungen wurden mit einem Zweikanal-Oszilloskop dargestellt und abgelesen.
+
+\subsection{Bestimmung der Zeitkonstante}
+\label{sec:durchf_zeitkonstante}
+
+Die Schaltung wurde nach \autoref{fig:schaltung_3} aufgebaut.
+Am Generator wurde eine Rechteckspannung mit der Frequenz $f = \qty{1633}{\hertz}$ eingestellt,
+sodass auf dem Oszilloskop abwechselnd die Auf- und Entladekurve des Kondensators zu sehen war.
+Das Oszilloskop wurde auf $\qty{2}{\volt}$ und $\qty{50}{\micro\second}$ pro Skalenteil eingestellt,
+damit sich $U_C$ während einer Entladung deutlich sichtbar ändert.
+An der Entladekurve wurde $U_C$ in Schritten von $\qty{20}{\micro\second}$ von $t = 0$ bis $t = \qty{300}{\micro\second}$ abgelesen.
+Daraus wird die Zeitkonstante nach \autoref{eq:entladung} bestimmt.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/schaltung_3.png}
+    \caption{Schaltung zur Bestimmung der Zeitkonstante. $R_\text{i}$ ist der Innenwiderstand des Generators~\cite{V353}.}
+    \label{fig:schaltung_3}
+\end{figure}
+
+\subsection{Amplitude und Phasenverschiebung}
+\label{sec:durchf_amplitude}
+
+Für die Messung von Amplitude und Phasenverschiebung wurde die Schaltung nach \autoref{fig:schaltung_5} aufgebaut.
+Am Generator wurde eine Sinusspannung mit der Amplitude $U_0 = \qty{5}{\volt}$ eingestellt.
+Die Generatorspannung lag an dem einen, die Kondensatorspannung an dem anderen Kanal des Oszilloskops an.
+Die Frequenz wurde in 20 Schritten von $\qty{99.5}{\hertz}$ bis $\qty{100}{\kilo\hertz}$ erhöht, also über drei Zehnerpotenzen.
+Bei jeder Frequenz wurden die Amplitude $A$ der Kondensatorspannung und der zeitliche Abstand $a$ der Nulldurchgänge beider Spannungen abgelesen.
+Zur Kontrolle wurde auch $U_0$ bei jeder Frequenz abgelesen, es blieb konstant bei $\qty{5}{\volt}$.
+Aus $a$ und $f$ ergibt sich die Phasenverschiebung nach \autoref{eq:phasenmessung}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/schaltung_5.png}
+    \caption{Schaltung zur Messung von Amplitude und Phasenverschiebung mit einem Zweikanal-Oszilloskop~\cite{V353}.}
+    \label{fig:schaltung_5}
+\end{figure}
