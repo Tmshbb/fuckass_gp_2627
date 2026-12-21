@@ -82,19 +82,31 @@ X2, dX2, D2, popt2, E2, dE2 = eval_einseitig("Eisen (rund)", x_2, D_2, L_2, d_2,
 fig, ax = plt.subplots(figsize=(7.5, 4.8))
 for X, dX, D, popt, label, color, marker in [
     (X1, dX1, D1, popt1, f"Aluminium ($E = ({E1:.1f} \\pm {dE1:.1f})\\,\\mathrm{{GPa}}$)", "tab:blue", "o"),
-    (X2, dX2, D2, popt2, f"Eisen ($E = ({E2:.1f} \\pm {dE2:.1f})\\,\\mathrm{{GPa}}$)", "tab:red", "s")
+    (X2, dX2, D2, popt2, f"Eisen ($E = ({E2:.1f} \\pm {dE2:.1f})\\,\\mathrm{{GPa}}$)", "tab:red", "s"),
 ]:
-    X_plot = X * 1e-6  # Umrechnung in 10^6 mm^3 sollte es übersichtlicher machen
+    X_plot = X * 1e-6
     dX_plot = dX * 1e-6
-    ax.errorbar(X_plot, D, xerr=dX_plot, yerr=dD, fmt=marker, color=color,
-                capsize=3, markersize=5, label=f"Messwerte {label}")
-    x_line = np.linspace(0, max(X) * 1.05, 100)
-    ax.plot(x_line * 1e-6, linear_model(x_line, *popt), "--", color=color, alpha=0.85)
+    ax.errorbar(
+        X_plot, D, xerr=dX_plot, yerr=dD,
+        fmt=marker, color=color, capsize=3, markersize=5,
+        label=f"Messwerte {label}",
+    )
+    x_line = np.linspace(0.0, max(X) * 1.05, 200)
+    ax.plot(
+        x_line * 1e-6, linear_model(x_line, *popt), "-",
+        color=color, linewidth=1.8, alpha=0.9,
+        label=f"Fit {label.split(' ')[0]} ($b = {popt[1]:.3f}\\,\\mathrm{{mm}}$)",
+    )
 
-ax.set_xlabel(r"$L x^2 - \frac{1}{3}x^3$ in $10^6\,\mathrm{mm}^3$")
+x_min = 0.0
+x_max = max(max(X1), max(X2)) * 1.03
+ax.set_xlim(x_min * 1e-6, x_max * 1e-6)
+ax.set_xlabel(r"$X = L x^2 - \frac{1}{3}x^3$ in $10^6\,\mathrm{mm}^3$")
 ax.set_ylabel(r"Durchbiegung $D(x)$ in $\mathrm{mm}$")
-ax.set_title("Einseitige Einspannung: Durchbiegung")
-ax.legend()
+ax.set_title("Einseitige Einspannung: Durchbiegung und Ausgleichsgeraden")
+ax.grid(True, linestyle=":", alpha=0.5)
+ax.legend(fontsize=9)
+fig.tight_layout()
 plt.savefig("build/v103_plot_einseitig.pdf")
 
 # 2. Zweiseitig (Rechteckstäbe: Messing & Kupfer)
@@ -115,7 +127,6 @@ DM_4 = np.array([11.10, 11.12, 11.15, 11.15, 11.16, 11.15, 11.16, 11.16, 11.16, 
 D_4 = D0_4 - DM_4
 
 def eval_zweiseitig(name, x, D, L, a, F, dF, dL, dx, da, dD):
-
     X = 3.0 * L**2 * x - 4.0 * x**3
     dX = np.sqrt((6.0 * L * x * dL)**2 + ((3.0 * L**2 - 12.0 * x**2) * dx)**2)
     
@@ -123,7 +134,6 @@ def eval_zweiseitig(name, x, D, L, a, F, dF, dL, dx, da, dD):
     m_fit, b_fit = popt
     dm_fit, db_fit = np.sqrt(np.diag(pcov))
     
-    # Flächenträgheitsmoment I wieder...
     I = a**4 / 12.0
     dI = a**3 / 3.0 * da
     
@@ -142,22 +152,43 @@ X4, dX4, D4, popt4, E4, dE4 = eval_zweiseitig("Kupfer (rechteckig)", x_B, D_4, L
 
 # Plot 2: Zweiseitige Auflage
 fig, ax = plt.subplots(figsize=(7.5, 4.8))
-for X, dX, D, popt, label, color, marker in [
-    (X3, dX3, D3, popt3, f"Messing ($E = ({E3:.1f} \\pm {dE3:.1f})\\,\\mathrm{{GPa}}$)", "tab:orange", "o"),
-    (X4, dX4, D4, popt4, f"Kupfer ($E = ({E4:.1f} \\pm {dE4:.1f})\\,\\mathrm{{GPa}}$)", "tab:green", "^")
-]:
-    X_plot = X * 1e-6
-    dX_plot = dX * 1e-6
-    ax.errorbar(X_plot, D, xerr=dX_plot, yerr=dD, fmt=marker, color=color,
-                capsize=3, markersize=5, label=f"Messwerte {label}")
-    x_line = np.linspace(0, max(X) * 1.05, 100)
-    ax.plot(x_line * 1e-6, linear_model(x_line, *popt), "--", color=color, alpha=0.85)
 
-ax.set_xlabel(r"Geometriefaktor $3 L^2 x - 4 x^3$ in $10^6\,\mathrm{mm}^3$")
-ax.set_ylabel(r"Durchbiegung $D(x)$ in $\mathrm{mm}$")
-ax.set_title("Zweiseitige Auflage: Linearisierte Durchbiegung")
-ax.legend()
-plt.savefig("build/v103_plot_zweiseitig.pdf")
+x_min = 0.0
+x_max = max(max(X3), max(X4)) * 1.05
+x_line = np.linspace(x_min, x_max, 200)
+
+# Messing
+ax.errorbar(
+    X3 * 1e-6, D3, xerr=dX3 * 1e-6, yerr=dD,
+    fmt="o", color="tab:orange", capsize=3, markersize=5,
+    label=f"Messwerte Messing ($E = ({E3:.1f} \\pm {dE3:.1f})\\,\\mathrm{{GPa}}$)"
+)
+ax.plot(
+    x_line * 1e-6, linear_model(x_line, *popt3), "-",
+    color="tab:orange", linewidth=1.8, alpha=0.9,
+    label=f"Fit Messing ($b = {popt3[1]:.3f}\\,\\mathrm{{mm}}$)"
+)
+
+# Kupfer (Fit nicht aussagekräftig)
+ax.errorbar(
+    X4 * 1e-6, D4, xerr=dX4 * 1e-6, yerr=dD,
+    fmt="^", color="tab:green", capsize=3, markersize=5,
+    label="Messwerte Kupfer ($D \\approx \\Delta D$)"
+)
+ax.plot(
+    x_line * 1e-6, linear_model(x_line, *popt4), "-",
+    color="tab:green", linewidth=1.5, alpha=0.6,
+    label="Fit Kupfer (verworfen, $m \\approx 0$)"
+)
+
+ax.set_xlim(x_min * 1e-6, x_max * 1e-6)
+ax.set_xlabel(r"$X = 3 L^2 x_B - 4 x_B^3$ in $10^6\,\mathrm{mm}^3$")
+ax.set_ylabel(r"Durchbiegung $D(x_B)$ in $\mathrm{mm}$")
+ax.set_title("Zweiseitige Auflage: Durchbiegung (rechte Stabhälfte)")
+ax.grid(True, linestyle=":", alpha=0.5)
+ax.legend(fontsize=9)
+fig.tight_layout()
+plt.savefig("build/v103_plot_zweiseitig.pdf", bbox_inches="tight")
 
 # 3. Schallgedöns
 # t_20 entspricht der 20-fachen einfachen Stablänge (10 Hin- und Rückläufe)
@@ -240,15 +271,43 @@ for p in proben_schall:
 x_idx = np.arange(len(names))
 width = 0.26
 
+# Stab 4 (Kupfer): statischer Wert nicht auswertbar
+E_stats_plot = list(E_stats)
+dE_stats_plot = list(dE_stats)
+kupfer_idx = 3
+E_stats_plot[kupfer_idx] = 0.0
+dE_stats_plot[kupfer_idx] = 0.0
+
 fig, ax = plt.subplots(figsize=(8.0, 4.8))
-ax.bar(x_idx - width, E_stats, width, yerr=dE_stats, capsize=4, label="Statisch (Biegung)", color="steelblue")
-ax.bar(x_idx, E_dyns, width, yerr=dE_dyns, capsize=4, label="Dynamisch (Schall)", color="darkorange")
-ax.bar(x_idx + width, E_lits, width, label="Literaturwert (Richtwert)", color="seagreen", alpha=0.85)
+ax.bar(
+    x_idx - width, E_stats_plot, width,
+    yerr=dE_stats_plot, capsize=4,
+    label="Statisch (Biegung)", color="steelblue",
+)
+ax.bar(
+    x_idx, E_dyns, width,
+    yerr=dE_dyns, capsize=4,
+    label="Dynamisch (Schall)", color="darkorange",
+)
+ax.bar(
+    x_idx + width, E_lits, width,
+    label="Literaturwert (Richtwert)", color="seagreen", alpha=0.85,
+)
+
+ax.annotate(
+    "stat. Fit\nverworfen",
+    xy=(kupfer_idx - width, 2.0),
+    xytext=(kupfer_idx - width, 38.0),
+    ha="center", va="bottom", fontsize=8.5, color="steelblue",
+    arrowprops=dict(arrowstyle="->", color="steelblue", lw=1.0),
+)
 
 ax.set_ylabel(r"Elastizitätsmodul $E$ in $\mathrm{GPa}$")
 ax.set_title("Vergleich der ermittelten Elastizitätsmoduln mit Literaturwerten")
 ax.set_xticks(x_idx)
 ax.set_xticklabels(names)
 ax.set_ylim(0, 260)
+ax.grid(True, axis="y", linestyle=":", alpha=0.5)
 ax.legend()
-plt.savefig("build/v103_plot_vergleich.pdf")
+fig.tight_layout()
+plt.savefig("build/v103_plot_vergleich.pdf", bbox_inches="tight")

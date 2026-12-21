@@ -23,7 +23,7 @@ Aus den Gesamtlängen $L_{\text{ges}}$, den Querschnittsabmessungen und den gewo
 		\shortstack{$L_{\text{ges}}$\\in \unit{\milli\meter}} &
 		\shortstack{$m_{\text{Stab}}$\\in $\unit{\gram}$} &
 		\shortstack{$\rho_{\text{exp}}$\\in $\unit{\gram\per\cubic\centi\meter}$} &
-		\shortstack{Vermutetes Material\\($\rho_{\text{Lit}}$ in $\unit{\gram\per\cubic\centi\meter}$)} \\
+		\shortstack{Vermutetes Material\\($\rho_{\text{Lit}}$ in $\unit{\gram\per\cubic\centi\meter}$) \cite{pubchem_density}} \\
 		\midrule
 		Stab~1 & \shortstack{rund\\($d = 10{,}0 \pm 0{,}5\,\unit{\milli\meter}$)} & $592{,}0 \pm 1{,}0$ & $129{,}4 \pm 0{,}1$ & $2{,}78 \pm 0{,}28$ & Aluminium ($2{,}70$) \\
 		\addlinespace[3pt]
@@ -37,43 +37,78 @@ Aus den Gesamtlängen $L_{\text{ges}}$, den Querschnittsabmessungen und den gewo
 \end{table}
 
 \subsection{Biegung bei einseitiger Einspannung}
-Für einen einseitig eingespannten Stab der freien Länge $L$ gilt für die Durchbiegung $D(x)$ an der Stelle $x$ \autoref{eq:einseitig} ,
-wobei aus \autoref{eq:flaechentraegheit} das Flächenträgheitsmoment eines Vollzylinders $I_{\text{Zyl}} = \frac{\pi d^4}{64}$ hervorgeht. Die zugehörigen Werte der Durchbiegung finden sich für Stab 1 in \autoref{tab:anhang_stab1} und für Stab 2 in \autoref{tab:anhang_stab2} im Anhang.
-Durch lineare Regression von $D(x)$ gegen $L x^2 - \frac{x^3}{3}$ (\autoref{fig:stab_einseitig}) wird die Steigung $m_1$ bestimmt und daraus gemäß \autoref{eq:biegegleichung} nach E umgestellt. Die lineare Ausgleichsrechnung der Stäbe erfolgte mithilfe eines Curve Fits unter Verwendung der Messunsicherheit $\Delta D$) aus der Bibliothek Scipy \cite{scipy}. Demnach gilt:
-\begin{equation*}
-	E = \frac{F}{2 m_1 I_{\text{Zyl}}} \quad \text{mit} \quad \frac{\Delta E}{E} = \sqrt{\left(\frac{\Delta F}{F}\right)^2 + \left(\frac{\Delta m_1}{m_1}\right)^2 + \left(\frac{4 \Delta d}{d}\right)^2}
-\end{equation*}
-Es ergeben sich
-\begin{align}
-	E_{\text{stat, Alu}} &= (61{,}2 \pm 12{,}2)\,\unit{\giga\pascal} \quad (\text{bzw. } (58{,}9 \pm 11{,}8)\,\unit{\giga\pascal} \text{ für } x \ge 150\,\unit{\milli\meter}) \, , \\
-	E_{\text{stat, Eisen}} &= (179{,}7 \pm 36{,}0)\,\unit{\giga\pascal} \quad (\text{bzw. } (183{,}1 \pm 36{,}6)\,\unit{\giga\pascal} \text{ für } x \ge 150\,\unit{\milli\meter}) \, .
-\end{align}
-für die Stäbe.
+Für einen einseitig eingespannten Stab der freien Länge $L$ gilt für die Durchbiegung $D(x)$ an der Stelle $x$ \autoref{eq:einseitig}, wobei aus \autoref{eq:flaechentraegheit} das Flächenträgheitsmoment eines Vollzylinders $I_{\text{Zyl}} = \frac{\pi d^4}{64}$ hervorgeht. Die zugehörigen Messwerte finden sich für Stab~1 in \autoref{tab:anhang_stab1} und für Stab~2 in \autoref{tab:anhang_stab2} im Anhang.
+
+Zur Bestimmung der Steigung $m_1$ wird das lineare Modell
+\begin{equation}
+	D(X) = m_1 X + b_1 \quad \text{mit} \quad X = L x^2 - \frac{x^3}{3}
+	\label{eq:fit_einseitig}
+\end{equation}
+mittels gewichteter Kleinste-Quadrate-Anpassung aus der Python-Bibliothek SciPy \cite{scipy} mit $\sigma = \Delta D$ an die Messdaten in \autoref{fig:stab_einseitig} angepasst. Der Achsenabschnitt $b_1$ erfasst dabei systematische Offsets. Aus \autoref{eq:biegegleichung} folgt für den Elastizitätsmodul und seine Unsicherheit nach Gaußscher Fehlerfortpflanzung:
+\begin{equation}
+	E = \frac{F}{2 m_1 I_{\text{Zyl}}} \, , \qquad
+	\frac{\Delta E}{E} = \sqrt{\left(\frac{\Delta F}{F}\right)^2 + \left(\frac{\Delta m_1}{m_1}\right)^2 + \left(\frac{4\,\Delta d}{d}\right)^2} \, .
+	\label{eq:emodul_einseitig}
+\end{equation}
+
+Es ergeben sich die Fitparameter nach \autoref{eq:fit_einseitig}:
+\begin{align*}
+	\text{Stab~1 (Aluminium):} \quad
+	m_1 &= (5{,}718 \pm 0{,}073)\cdot 10^{-8}\,\unit{\per\milli\meter\squared}, \quad
+	b_1 = (-0{,}2437 \pm 0{,}0029)\,\unit{\milli\meter}, \\
+	E_{\text{stat, Alu}} &= (61{,}2 \pm 12{,}2)\,\unit{\giga\pascal}, \\
+	\text{Stab~2 (Eisen):} \quad
+	m_1 &= (1{,}9464 \pm 0{,}0071)\cdot 10^{-8}\,\unit{\per\milli\meter\squared}, \quad
+	b_1 = (-0{,}0464 \pm 0{,}0029)\,\unit{\milli\meter}, \\
+	E_{\text{stat, Eisen}} &= (179{,}7 \pm 36{,}0)\,\unit{\giga\pascal}.
+\end{align*}
+Die Teilfits für $x \ge 150\,\unit{\milli\meter}$ liefern $(58{,}9 \pm 11{,}8)\,\unit{\giga\pascal}$ für den Aluminiumstab bzw. $(183{,}1 \pm 36{,}6)\,\unit{\giga\pascal}$ für den Eisenstab.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.82\textwidth]{build/v103_plot_einseitig.pdf}
-	\caption{Durchbiegung $D(x)$ in Abhängigkeit vom Geometriefaktor $L x^2 - \frac{1}{3}x^3$ bei einseitiger Einspannung für Stab 1 (Aluminium) und Stab 2 (Eisen).}
+	\caption{Durchbiegung $D(x)$ über $X = L x^2 - \frac{1}{3}x^3$ bei einseitiger Einspannung für Stab~1 (Aluminium) und Stab~2 (Eisen) mit gewichteten linearen Ausgleichsgeraden nach \autoref{eq:fit_einseitig}.}
 	\label{fig:stab_einseitig}
 \end{figure}
 
 \subsection{Biegung bei zweiseitiger Auflage}
-Für die zweiseitig aufgelegten Rechteckstäbe (Stützweite $L$, Aufhängung des Gewichts in der Mitte bei $\frac{L}{2}$) gilt das Biegungsgesetz (Siehe \autoref{eq:zweiseitig}) für die Stabhälfte $0 \le x \le \sfrac{L}{2}$ (mit $x$ als Abstand zum rechten Auflager $B$)
-wobei für einen quadratischen Querschnitt $I_{\text{quad}} = \frac{a^4}{12}$ gilt. Aus der linearen Ausgleichsgeraden in \autoref{fig:stab_zweiseitig} über die Bibliothek Scipy \cite{scipy} folgt analog:
-\begin{equation*}
-	E = \frac{F}{48 m_2} I_{\text{quad}} \quad \text{mit} \quad \frac{\Delta E}{E} = \sqrt{\left(\frac{\Delta F}{F}\right)^2 + \left(\frac{\Delta m_2}{m_2}\right)^2 + \left(\frac{4 \Delta a}{a}\right)^2} \, .
-\end{equation*}
+Für die zweiseitig aufgelegten Rechteckstäbe (Stützweite $L$, Kraftangriff in der Mitte bei $L/2$) gilt das Biegungsgesetz (\autoref{eq:zweiseitig}) mit dem Flächenträgheitsmoment eines quadratischen Querschnitts $I_{\text{quad}} = \frac{a^4}{12}$.
 
-Mit den ermittelten Regressionssteigungen $m_{2, Messing} = (1{,}040 \pm 0{,}048)\cdot 10^{-9}\,\unit{\per\milli\meter\squared}$ und $m_{2, Kupfer} = (3{,}04 \pm 4{,}73)\cdot 10^{-11}\,\unit{\per\milli\meter\squared}$ erhält man für die statischen Elastizitätsmodule bei zweiseitiger Auflage:
-\begin{align}
-	E_{\text{stat, Messing}} &= (82{,}5 \pm 16{,}9)\,\unit{\giga\pascal} \, , \\
-	E_{\text{stat, Kupfer}} &= (2824 \pm 4430)\,\unit{\giga\pascal} \, .
-\end{align}
+Da die Durchbiegung symmetrisch zur Stabmitte ist ($D(x) = D(L - x)$), werden die Messwerte beider Stabhälften (Abstand $x_A$ ab Auflager~$A$ bzw. $x_B$ ab Auflager~$B$, vgl. \autoref{tab:anhang_stab3} und \autoref{tab:anhang_stab4}) für die Auswertung jeweils auf den Abstand zur nächstgelegenen Auflage abgebildet bzw. getrennt für die jeweilige Stabhälfte ($0 \le x \le L/2$) betrachtet. Zur Bestimmung der Steigung $m_2$ wird das lineare Modell
+\begin{equation}
+	D(X) = m_2 X + b_2 \quad \text{mit} \quad X = 3 L^2 x - 4 x^3
+	\label{eq:fit_zweiseitig}
+\end{equation}
+mittels gewichteter Kleinste-Quadrate-Anpassung aus der Python-Bibliothek SciPy \cite{scipy} mit $\sigma = \Delta D$ an die Messdaten der rechten Stabhälfte ($x_B$) in \autoref{fig:stab_zweiseitig} angepasst. Der Achsenabschnitt $b_2$ erfasst dabei systematische Nullpunktsversätze der Messuhr.
+
+Aus \autoref{eq:zweiseitig} folgt für den Elastizitätsmodul und seine relative Unsicherheit nach Gaußscher Fehlerfortpflanzung:
+\begin{equation}
+	E = \frac{F}{48 m_2 I_{\text{quad}}} \, , \qquad
+	\frac{\Delta E}{E} = \sqrt{\left(\frac{\Delta F}{F}\right)^2 + \left(\frac{\Delta m_2}{m_2}\right)^2 + \left(\frac{4\,\Delta a}{a}\right)^2} \, .
+	\label{eq:emodul_zweiseitig}
+\end{equation}
+
+Für \textbf{Stab~3 (Messing)} ergeben sich die Fitparameter
+\begin{align*}
+	m_{2,\text{Messing}} &= (1{,}040 \pm 0{,}048) \cdot 10^{-9}\,\unit{\per\milli\meter\squared} \, , \\
+	b_{2,\text{Messing}} &= (-0{,}067 \pm 0{,}006)\,\unit{\milli\meter}
+\end{align*}
+und daraus der statische Elastizitätsmodul
+\begin{equation}
+	E_{\text{stat, Messing}} = (82{,}5 \pm 16{,}9)\,\unit{\giga\pascal} \, .
+\end{equation}
+
+Für \textbf{Stab~4 (Kupfer)} betrug die maximal gemessene Durchbiegung bei der verfügbaren Last von $350\,\unit{\gram}$ lediglich $0{,}02\,\unit{\milli\meter}$ und liegt damit in der Größenordnung der Messunsicherheit $\Delta D \approx 0{,}0071\,\unit{\milli\meter}$ (vgl. \autoref{fig:stab_zweiseitig}). Die lineare Regression liefert mit
+\begin{align*}
+	m_{2,\text{Kupfer}} &= (3{,}04 \pm 4{,}73) \cdot 10^{-11}\,\unit{\per\milli\meter\squared} \, , \\
+	b_{2,\text{Kupfer}} &= (0{,}002 \pm 0{,}005)\,\unit{\milli\meter}
+\end{align*}
+eine Steigung, die innerhalb ihrer Unsicherheit mit null verträglich ist. Eine sinnvolle Bestimmung des statischen Elastizitätsmoduls ist aus diesem Datensatz daher nicht möglich. Der Rechenwert von $(2824 \pm 4430)\,\unit{\giga\pascal}$ ist physikalisch unbrauchbar und wird verworfen.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.82\textwidth]{build/v103_plot_zweiseitig.pdf}
-	\caption{Durchbiegung $D(x)$ in Abhängigkeit vom Geometriefaktor $3 L^2 x - 4 x^3$ bei zweiseitiger Auflage für Stab 3 (Messing) und Stab 4 (Kupfer).}
+	\caption{Durchbiegung $D(x_B)$ über $X = 3 L^2 x_B - 4 x_B^3$ bei zweiseitiger Auflage für Stab~3 (Messing) und Stab~4 (Kupfer) mit gewichteter linearer Ausgleichsgerade nach \autoref{eq:fit_zweiseitig}.}
 	\label{fig:stab_zweiseitig}
 \end{figure}
 
@@ -100,12 +135,12 @@ Einzelne offensichtliche Fehlmessungen (z.\,B. $3972\unit{\micro\second}$ bei Me
 		\shortstack{$c$\\in \unit{\meter\per\second}} &
 		\shortstack{$E_{\text{stat}}$\\in \unit{\giga\pascal}} &
 		\shortstack{$E_{\text{dyn}}$\\in \unit{\giga\pascal}} &
-		\shortstack{$E_{\text{Lit}}$\\in \unit{\giga\pascal}} \\
+		\shortstack{$E_{\text{Lit}}$\\in \unit{\giga\pascal}} \cite[Kap.~6]{demtroeder_exphys1_2021} \\
 		\midrule
 		Stab~1 (Aluminium, rund) & $5101 \pm 9$ & $61{,}2 \pm 12{,}2$ & $72{,}4 \pm 7{,}2$ & $\approx 70$ \\
 		Stab~2 (Eisen, rund) & $5151 \pm 9$ & $179{,}7 \pm 36{,}0$ & $204{,}9 \pm 20{,}5$ & $\approx 210$ \\
 		Stab~3 (Messing, rechteckig) & $3372 \pm 6$ & $82{,}5 \pm 16{,}9$ & $94{,}9 \pm 9{,}5$ & $\approx 78\text{--}123$ \\
-		Stab~4 (Kupfer, rechteckig) & $3703 \pm 7$ & $2824 \pm 4430$ & $122{,}2 \pm 12{,}2$ & $\approx 110\text{--}130$ \\
+		Stab~4 (Kupfer, rechteckig) & $3703 \pm 7$ & Verworfen & $122{,}2 \pm 12{,}2$ & $\approx 110\text{--}130$ \\
 		\bottomrule
 	\end{tabular}
 \end{table}

@@ -1,4 +1,4 @@
-TEXFILE = vXXX
+TEXFILE = V100
 
 HEADERS = $(CURDIR)/..
 

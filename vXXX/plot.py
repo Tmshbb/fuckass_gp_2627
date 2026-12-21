@@ -1,5 +1,9 @@
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
+
+header = (Path(__file__).resolve().parent / "header-matplotlib.tex").as_posix()
+plt.rcParams["pgf.preamble"] = rf"\input{{{header}}}"
 
 x = np.linspace(0, 10, 1000)
 y = x ** np.sin(x)
