@@ -1,27 +1,26 @@
 \section{Zielsetzung}
 \label{sec:Zielsetzung}
 
-Ziel des Versuchs ist es, den Elastizitätsmodul eines Aluminium-, eines Eisen-, eines Messing- und eines Kupferstabes zu bestimmen.
-Dazu wird die Durchbiegung der Stäbe bei einseitiger Einspannung bzw. zweiseitiger Auflage gemessen
-und zusätzlich die Schallgeschwindigkeit in den Stäben bestimmt.
-Anschließend wird überprüft, ob die Ergebnisse beider Methoden übereinstimmen.
+Ziel des Versuchs ist es, herauszufinden, aus welchem Material vier Stäbe bestehen.
+Dazu wird der Elastizitätsmodul der Stäbe auf zwei Wegen bestimmt:
+über die Durchbiegung bei einseitiger Einspannung bzw. zweiseitiger Auflage und über die Schallgeschwindigkeit in den Stäben.
+Durch Vergleich mit Literaturwerten wird den Stäben anschließend ein Material zugeordnet.
 
 \section{Theorie}
 \label{sec:Theorie}
 
-Wird ein Stab der Länge $l$ durch eine Normalspannung $\sigma$ (Kraft pro Fläche) um $\Delta l$ gedehnt,
+Wird ein Stab der Länge $l$ durch eine Normalspannung $\sigma$ (Kraft pro Fläche) um $\Delta l$ gedehnt oder gestaucht,
 gilt für kleine Verformungen das Hookesche Gesetz~\cite{V103}
 \begin{equation*}
     \sigma = E \frac{\Delta l}{l}
 \end{equation*}
 mit dem Elastizitätsmodul $E$ als Materialkonstante.
-Da $\Delta l$ sehr klein ist, wird $E$ hier über die Biegung von Stäben bestimmt
-und zum Vergleich über die Schallgeschwindigkeit, die nicht durch elastische Nachwirkung verfälscht wird.
+Da $\Delta l$ sehr klein ist, wird $E$ hier über die Biegung von Stäben und über die Schallgeschwindigkeit bestimmt.
 
 \subsection{Biegung eines Stabes}
 \label{sec:biegung}
 
-Bei der Biegung wird der Stab auf einer Seite gedehnt und auf der anderen gestaucht.
+Bei der Biegung wird der Stab auf der Außenseite der Krümmung gedehnt und auf der Innenseite gestaucht.
 Dazwischen liegt die neutrale Faser, die ihre Länge behält und durch den Schwerpunkt des Querschnitts verläuft.
 Für kleine Durchbiegungen $D(x)$ gilt die Biegegleichung
 \begin{equation}
@@ -38,12 +37,6 @@ Das Flächenträgheitsmoment $I$ beträgt für einen quadratischen Querschnitt m
     \qquad \text{bzw.} \qquad
     I_\text{Kreis} = \frac{\pi d^4}{64} .
     \label{eq:flaechentraegheit}
-\end{equation}
-Die Durchbiegung durch das Eigengewicht, eine Krümmung des unbelasteten Stabes und eine schiefe Messvorrichtung
-fallen heraus, wenn von der Messung mit Last $D_\text{M}$ die Messung ohne Last $D_0$ abgezogen wird:
-\begin{equation}
-    D = D_\text{M} - D_0 .
-    \label{eq:differenz}
 \end{equation}
 
 \begin{figure}
@@ -66,26 +59,21 @@ fallen heraus, wenn von der Messung mit Last $D_\text{M}$ die Messung ohne Last 
 \end{figure}
 
 \paragraph{Einseitige Einspannung.}
-Greift die Gewichtskraft $F = m_\text{G} g$ im Abstand $L$ von der Einspannung an (\autoref{fig:einseitig}), ist $M_F = F (L - x)$
+Greift die Gewichtskraft $F = m g$ eines Gewichts der Masse $m$ im Abstand $L$ von der Einspannung an (\autoref{fig:einseitig}), ist $M_F = F (L - x)$
 und mit $D(0) = D'(0) = 0$ folgt aus \autoref{eq:biegegleichung}
 \begin{equation}
-    D(x) = \frac{F}{2 E I} \left( L x^2 - \frac{x^3}{3} \right)
-    \qquad \Rightarrow \qquad
-    E = \frac{F}{2 I s} ,
+    D(x) = \frac{F}{2 E I} \left( L x^2 - \frac{x^3}{3} \right) ,
     \label{eq:einseitig}
 \end{equation}
-wobei $s$ die Steigung einer linearen Regression von $D$ gegen $L x^2 - x^3/3$ ist und $I$ nach \autoref{eq:flaechentraegheit} berechnet wird.
+wobei $I$ nach \autoref{eq:flaechentraegheit} berechnet wird.
 
 \paragraph{Zweiseitige Auflage.}
 Liegt der Stab auf zwei Auflagern im Abstand $L$ und greift $F$ in der Mitte an (\autoref{fig:zweiseitig}),
 folgt aus \autoref{eq:biegegleichung} für $0 \leq x \leq L/2$, mit $x$ als Abstand vom Auflager,
 \begin{equation}
-    D(x) = \frac{F}{48 E I} \left( 3 L^2 x - 4 x^3 \right)
-    \qquad \Rightarrow \qquad
-    E = \frac{F}{48 I s} ,
+    D(x) = \frac{F}{48 E I} \left( 3 L^2 x - 4 x^3 \right) .
     \label{eq:zweiseitig}
 \end{equation}
-mit $s$ als Steigung der Regression von $D$ gegen $3 L^2 x - 4 x^3$.
 Die andere Hälfte ist symmetrisch, $D(x) = D(L - x)$.
 In beiden Fällen ist $L$ nicht die Stablänge, sondern der Abstand von der Einspannung zum Gewicht bzw. zwischen den Auflagern.
 
@@ -100,10 +88,10 @@ Für die Ausbreitungsgeschwindigkeit $c$ einer longitudinalen Verformung in eine
     \label{eq:schall}
 \end{equation}
 mit der Dichte $\rho = m/V$ des Stabes.
-Ein Schallimpuls wird an den Stirnseiten größtenteils reflektiert.
-Wird die Laufzeit $t$ für zehn Hin- und Rückläufe durch den Stab der Länge $l$ gemessen, gilt
+Ein Schallimpuls wird an den Stirnseiten größtenteils reflektiert und läuft so mehrfach durch den Stab der Länge $l$.
+Bei jedem Hin- und Rücklauf legt er die Strecke $2l$ zurück. Braucht er für $n$ Hin- und Rückläufe die Zeit $t$, gilt
 \begin{equation}
-    c = \frac{20 \, l}{t} ,
+    c = \frac{2 n l}{t} ,
     \label{eq:laufzeit}
 \end{equation}
 und $E$ folgt aus \autoref{eq:schall}.
