@@ -9,190 +9,148 @@ Zuerst wurde sich das Magnetfeld von einzelnen Spulen angeschaut. Dafür wurde e
 
 \subsubsection{Lange Spule}
 
-Es wird das Magnetfeld einer langen Spule der Länge 
+Es wird das Magnetfeld einer langen Spule der Länge
 \begin{equation}
-	l_{s,1} = 15,8\unit{\cm}
+	l_{s,1} = (15{,}80 \pm 0{,}05)\unit{\cm}
 \end{equation}
 unter einer Stromstärke
 \begin{equation}
-	I_{s,1} = 1,4\unit{\ampere}
+	I_{s,1} = 1{,}4\unit{\ampere}
 \end{equation}
-gemessen. Diese Werte sind in \autoref{tab:lang_aussen} als auch \autoref{tab:lang_innen} zu finden und graphisch in \autoref{fig:spule_lang} dargestellt. $x$ ist hier der Abstand zur Mitte der Spule $d_{\frac{1}{2},1} = 7,9\unit{\cm}$. Die Spule endet bei $x = 0,079\unit{\meter}$.
+gemessen. Als Ableseunsicherheit für die Längenmessungen gilt $\sigma_x = 0{,}5\unit{\milli\meter} = 0{,}05\unit{\cm}$, für die Flussdichte aus der Digitalanzeige (drei Nachkommastellen) $\sigma_{B,1} = 0{,}0005\unit{\milli\tesla}$. Die Messwerte sind in \autoref{tab:lang_gesamt} aufgeführt und in \autoref{fig:spule_lang} dargestellt. $x$ bezeichnet den Abstand zur Spulenmitte ($d_{\frac{1}{2},1} = 7{,}90\unit{\cm}$). Die Spule endet bei $x = 7{,}90\unit{\cm}$.
 
 \begin{table}[H]
 	\centering
-	\begin{minipage}[t]{0.48\textwidth}
-		\centering
-		\caption{Messdaten innerhalb der \\ langen Spule mit $l_{s,1} = 15,8\unit{\cm}$.}
-		\label{tab:lang_innen}
-		\begin{tblr}{
-			colspec = {S[table-format=1.1] S[table-format=1.3]}
-			}
-			\toprule
-			$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
-			\midrule
-			1,4 & 3,213 \\
-			1,8 & 3,195 \\
-			2,1 & 3,178 \\
-			2,4 & 3,165 \\
-			2,6 & 3,153 \\
-			2,8 & 3,137 \\
-			3,1 & 3,118 \\
-			3,3 & 3,103 \\
-			3,5 & 3,083 \\
-			3,7 & 3,070 \\
-			4,0 & 3,035 \\
-			4,2 & 2,992 \\
-			4,4 & 2,947 \\
-			4,8 & 2,873 \\
-			5,2 & 2,760 \\
-			\bottomrule
-		\end{tblr}
-	\end{minipage}
-	\begin{minipage}[t]{0.48\textwidth}
-		\centering
-		\caption{Messdaten außerhalb der \\ langen Spule mit $l_{s,1} = 15,8\unit{\cm}$.}
-		\label{tab:lang_aussen}
-		\begin{tblr}{
-				colspec = {S[table-format=2.1] S[table-format=1.3]}
-			}
-			\toprule
-			$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
-			\midrule
-			8,4 & 0,682 \\
-			8,9 & 0,467 \\
-			9,4 & 0,353 \\
-			9,9 & 0,265 \\
-			10,4 & 0,215 \\
-			10,9 & 0,176 \\
-			11,4 & 0,143 \\
-			11,9 & 0,118 \\
-			12,4 & 0,102 \\
-			12,9 & 0,087 \\
-			\bottomrule
-		\end{tblr}
-	\end{minipage}
+	\caption{Messdaten innerhalb und außerhalb der langen Spule mit $l_{s,1} = (15{,}80 \pm 0{,}05)\unit{\cm}$ und $\sigma_B = 0{,}0005\unit{\milli\tesla}$.}
+	\label{tab:lang_gesamt}
+	\begin{tblr}{
+			colspec = {S[table-format=1.1] S[table-format=1.3] | S[table-format=2.1] S[table-format=1.3]},
+			cell{1}{1,2} = {c},
+			cell{1}{3,4} = {c},
+			row{1} = {guard}
+		}
+		\toprule
+		\SetCell[c=2]{c}{Innen} & & \SetCell[c=2]{c}{Außen} & \\
+		$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ & $x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
+		\midrule
+		1,4 & 3,213 &  8,4 & 0,682 \\
+		1,8 & 3,195 &  8,9 & 0,467 \\
+		2,1 & 3,178 &  9,4 & 0,353 \\
+		2,4 & 3,165 &  9,9 & 0,265 \\
+		2,6 & 3,153 & 10,4 & 0,215 \\
+		2,8 & 3,137 & 10,9 & 0,176 \\
+		3,1 & 3,118 & 11,4 & 0,143 \\
+		3,3 & 3,103 & 11,9 & 0,118 \\
+		3,5 & 3,083 & 12,4 & 0,102 \\
+		3,7 & 3,070 & 12,9 & 0,087 \\
+		4,0 & 3,035 &      &       \\
+		4,2 & 2,992 &      &       \\
+		4,4 & 2,947 &      &       \\
+		4,8 & 2,873 &      &       \\
+		5,2 & 2,760 &      &       \\
+		\bottomrule
+	\end{tblr}
 \end{table}
 
-\begin{figure}
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=\linewidth]{build/v308l_spule.pdf}
-	\caption{Darstellung der Messdaten einer langen Spule aus \autoref{tab:lang_innen} \\ sowie \autoref{tab:lang_aussen}.}
+	\caption{Messdaten der langen Spule aus \autoref{tab:lang_gesamt} mit Fehlerbalken ($\sigma_x = 0{,}05\unit{\cm}$, $\sigma_B = 0{,}0005\unit{\milli\tesla}$) sowie quadratischem Fit im Innenbereich.}
 	\label{fig:spule_lang}
 \end{figure}
 
-Der theoretische Wert der Magnetfelddichte einer solchen Spule errechnet sich über \autoref{eq:solenoid} :
+Der theoretische Wert der magnetischen Flussdichte errechnet sich über \autoref{eq:solenoid} zu
 \begin{equation}
-	B_{s,1,theo} = 3,34\unit{\milli\tesla}
+	B_{s,1,\text{theo}} = (3{,}34 \pm 0{,}01)\unit{\milli\tesla},
 \end{equation}
-Schätzt man nun die Krümmung $c$ aus den ersten Messpunkten zwischen $1,4\unit{\cm}$ und $3,5\unit{\cm}$ ab ($c \approx 0,013\unit{\milli\tesla\per\cm^2}$), liegt das experimentelle Maximum $B_{s,1,exp}(0)$ bei etwa $3,24\unit{\milli\tesla}$.
+wobei die Unsicherheit aus der Fehlerfortpflanzung des Ablesefehlers $\sigma_l = 0{,}05\unit{\cm}$ folgt. Durch eine quadratische Anpassung $B(x) = B_0 - c x^2$ an die inneren Messpunkte zwischen $1{,}4\unit{\cm}$ und $3{,}5\unit{\cm}$ über die Python-Bibliothek SciPy \cite{scipy} ergibt sich die Krümmung $c \approx 0{,}012\unit{\milli\tesla\per\cm^2}$ und ein auf $x = 0$ extrapolierter Wert $B_{s,1,\text{exp}}(0)$ im Bereich von rund $3{,}24\unit{\milli\tesla}$.
 
 \subsubsection{Kurze Spule}
 
 Nun wird eine kurze Spule der Länge
 \begin{equation}
-	l_{s,2} = 9\unit{\cm}
+	l_{s,2} = (9{,}00 \pm 0{,}05)\unit{\cm}
 \end{equation}
 von einer Stromstärke
 \begin{equation}
-	I_{s,2} = 0,4\unit{\ampere}
+	I_{s,2} = 0{,}4\unit{\ampere}
 \end{equation}
-durchflossen und das entstandene Magnetfeld an unterschiedlichen Stellen der Spule gemessen. Dabei ist $x$ der Abstand zur Mitte der Spule $d_{\frac{1}{2},2} = 4,5\unit{\cm}$. Die Spule endet bei $x = 0,045\unit{\meter}$. Die Messungen sind in \autoref{tab:kurz_innen} und \autoref{tab:kurz_aussen} festgehalten und werden in \autoref{fig:spule_kurz} graphisch dargestellt.
+durchflossen. Für die Flussdichte ergibt sich der Fehler $\sigma_{B,2} = 0{,}005\unit{\milli\tesla}$, für die Position weiterhin $\sigma_x = 0{,}05\unit{\cm}$. $x$ ist der Abstand zur Spulenmitte ($d_{\frac{1}{2},2} = 4{,}50\unit{\cm}$), die Spule endet bei $x = 4{,}50\unit{\cm}$. Die Messungen sind in \autoref{tab:kurz_gesamt} festgehalten und in \autoref{fig:spule_kurz} dargestellt.
 
 \begin{table}[H]
 	\centering
-	\begin{minipage}[t]{0.48\textwidth}
-		\centering
-		\caption{Messdaten innerhalb der \\ kurzen Spule mit $l_{s,2} = 9\unit{\cm}$.}
-		\label{tab:kurz_innen}
-		\begin{tblr}{
-				colspec = {S[table-format=1.1] S[table-format=1.3]}
-			}
-			\toprule
-			$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
-			\midrule
-			-2,0 & 11,04 \\
-			-1,5 & 11,33 \\
-			-1,0 & 11,58 \\
-			-0,5 & 11,67 \\
-			0,0 & 11,66 \\
-			0,5 & 11,56 \\
-			1,0 & 11,30 \\
-			1,5 & 10,92 \\
-			2,0 & 10,52 \\
-			2,5 &  9,31 \\
-			3,0 &  7,87 \\
-			3,5 &  7,20 \\
-			4,0 &  6,52 \\
-			4,5 &  5,62 \\
-			\bottomrule
-		\end{tblr}
-	\end{minipage}
-	\begin{minipage}[t]{0.48\textwidth}
-		\centering
-		\caption{Messdaten außerhalb der \\ kurzen Spule mit $l_{s,2} = 9\unit{\cm}$.}
-		\label{tab:kurz_aussen}
-		\begin{tblr}{
-				colspec = {S[table-format=2.1] S[table-format=1.3]}
-			}
-			\toprule
-			$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
-			\midrule
-			5,0 &  4,89 \\
-			5,5 &  4,24 \\
-			6,0 &  3,74 \\
-			6,5 &  3,31 \\
-			7,0 &  2,96 \\
-			7,5 &  2,56 \\
-			8,0 &  2,34 \\
-			\bottomrule
-		\end{tblr}
-	\end{minipage}
+	\caption{Messdaten innerhalb und außerhalb der kurzen Spule mit $l_{s,2} = (9{,}00 \pm 0{,}05)\unit{\cm}$ und $\sigma_B = 0{,}005\unit{\milli\tesla}$.}
+	\label{tab:kurz_gesamt}
+	\begin{tblr}{
+			colspec = {S[table-format=-1.1] S[table-format=2.2] | S[table-format=1.1] S[table-format=1.2]},
+			cell{1}{1,2} = {c},
+			cell{1}{3,4} = {c},
+			row{1} = {guard}
+		}
+		\toprule
+		\SetCell[c=2]{c}{Innen} & & \SetCell[c=2]{c}{Außen} & \\
+		$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ & $x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
+		\midrule
+		-2,0 & 11,04 & 5,0 & 4,89 \\
+		-1,5 & 11,33 & 5,5 & 4,24 \\
+		-1,0 & 11,58 & 6,0 & 3,74 \\
+		-0,5 & 11,67 & 6,5 & 3,31 \\
+		0,0 & 11,66 & 7,0 & 2,96 \\
+		0,5 & 11,56 & 7,5 & 2,56 \\
+		1,0 & 11,30 & 8,0 & 2,34 \\
+		1,5 & 10,92 &     &      \\
+		2,0 & 10,52 &     &      \\
+		2,5 &  9,31 &     &      \\
+		3,0 &  7,87 &     &      \\
+		3,5 &  7,20 &     &      \\
+		4,0 &  6,52 &     &      \\
+		4,5 &  5,62 &     &      \\
+		\bottomrule
+	\end{tblr}
 \end{table}
 
-\begin{figure}
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=\linewidth]{build/v308k_spule.pdf}
-	\caption{Darstellung der Messdaten einer kurzen Spule aus \autoref{tab:kurz_innen} \\ sowie \autoref{tab:kurz_aussen}.}
+	\caption{Messdaten der kurzen Spule aus \autoref{tab:kurz_gesamt} mit Fehlerbalken ($\sigma_x = 0{,}05\unit{\cm}$, $\sigma_B = 0{,}005\unit{\milli\tesla}$).}
 	\label{fig:spule_kurz}
 \end{figure}
 
-Ein theoretischer Wert der Magnetfelddichte für diese Spule wird über \autoref{eq:solenoid} berechnet und ergibt
+Der theoretische Wert über die Näherung der langen Spule (\autoref{eq:solenoid}) beträgt
 \begin{equation}
-	B_{s,2,theo} = 18,99\unit{\milli\tesla}
+	B_{s,2,\text{theo}} = 18{,}99\unit{\milli\tesla}.
 \end{equation}
-Anhand der gemessenen Werte aus \autoref{tab:kurz_innen} kann die maximale Magnetfelddichte abgelesen werden. Diese lautet:
+Aus \autoref{tab:kurz_gesamt} ergibt sich als maximaler Messwert
 \begin{equation}
-	B_{s,2,exp} = 11,66\unit{\milli\tesla}
+	B_{s,2,\text{exp}} = (11{,}67 \pm 0{,}01)\unit{\milli\tesla}
 \end{equation}
+bei $x = -0{,}5\unit{\cm}$.
 
-
-\subsection{Magnetfeld eines Helmholtz-Spulenpaars}
+\subsection{Magnetfeld eines Spulenpaars}
 Zunächst wurde das Magnetfeld eines Spulenpaars in drei unterschiedlichen Abständen zueinander mit einer Stromstärke
 \begin{equation}
-	I_{hh} = 4,5\unit{\ampere}
+	I_{hh} = 4{,}5\unit{\ampere}
 \end{equation}
-gemessen. $x$ ist hier der Abstand zur linken Spule. Ab $x = \frac{0,0033}{2}\unit{\meter}+d_i$ liegen die Messwerte außerhalb des Bereichs zwischen den Spulen.
+gemessen. Als Ableseunsicherheit gelten $\sigma_x = 0{,}5\unit{\milli\meter} = 0{,}05\unit{\cm}$ für die Position bzw. den Spulenabstand sowie $\sigma_B = 0{,}0005\unit{\milli\tesla}$ aus der Digitalanzeige. $x$ ist hier der Abstand zur linken Spule. Ab $x = \frac{0{,}0033}{2}\unit{\meter} + d_i$ liegen die Messwerte außerhalb des Bereichs zwischen den Spulen.
 
 \subsubsection{Abstand 1}
-Für die erste Messreihe wurde der Abstand $d_1 = 6,9\unit{\cm}$ zwischen den Spulen nahe dem idealen Wert ($d_{ideal} = \frac{d_i}{2}$) für Helmholtz-Spulen gewählt.
-Die Messreihe befindet sich in \autoref{tab:hh_1} und ist in \autoref{fig:hh_1} graphisch erkennbar.
+Für die erste Messreihe wurde der Abstand $d_1 = (6{,}90 \pm 0{,}05)\unit{\cm}$ zwischen den Spulen nahe dem idealen Wert ($d_{\text{ideal}} = R = 6{,}25\unit{\cm}$) für Helmholtz-Spulen gewählt. Die Messreihe (sortiert nach $x$) befindet sich in \autoref{tab:hh_1} und ist in \autoref{fig:hh_1} dargestellt.
 
 \begin{table}[H]
 	\centering
-	\caption{Messdaten des Spulenpaars in der ersten Position \\ mit $d_1 = 6,9\unit{\cm}$.}
+	\caption{Messdaten des Spulenpaars in der ersten Position mit $d_1 = (6{,}90 \pm 0{,}05)\unit{\cm}$ und $\sigma_B = 0{,}0005\unit{\milli\tesla}$.}
 	\label{tab:hh_1}
 	\begin{tblr}{
 			colspec = {S[table-format=2.1] S[table-format=1.3]}
 		}
 		\toprule
-		$x / \unit{\cm}$ & $B / \unit{\milli\T}$ \\
+		$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
 		\midrule
 		0,7 & 3,067 \\
 		0,9 & 4,085 \\
 		1,2 & 4,250 \\
 		1,4 & 4,257 \\
-		1,5 & 4,35  \\
+		1,5 & 4,350 \\
 		1,7 & 4,256 \\
 		1,9 & 4,277 \\
 		2,1 & 4,257 \\
@@ -215,28 +173,24 @@ Die Messreihe befindet sich in \autoref{tab:hh_1} und ist in \autoref{fig:hh_1} 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\linewidth]{build/v308HH_1.pdf}
-	\caption{Darstellung der Messdaten aus \autoref{tab:hh_1}.}
+	\caption{Messdaten aus \autoref{tab:hh_1} mit Fehlerbalken ($\sigma_x = 0{,}05\unit{\cm}$, $\sigma_B = 0{,}0005\unit{\milli\tesla}$).}
 	\label{fig:hh_1}
 \end{figure}
 
-Der theoretische Wert für diesen Abstand lässt sich über \autoref{eq:helmholtz_ideal} berechnen und ergibt:
-\begin{equation}
-	B_{hh,1,theo} = 6,07\unit{\milli\tesla}
-\end{equation}
-Da $d_1 = 6,9\unit{\cm}$ nahe dem idealen Helmholtz-Abstand $d = R = 6,25\unit{\cm}$ liegt, bildet sich im zentralen Bereich zwischen den beiden Spulen ein weitgehend homogenes Plateau des Magnetfelds aus. Im Intervall von $x = 1,2\unit{\cm}$ bis $x = 2,3\unit{\cm}$ bleiben die gemessenen Flussdichten nahezu konstant und streuen nur geringfügig um einen Mittelwert von $\bar{B}_{hh,1,exp} = (4,26 \pm 0,01)\unit{\milli\tesla}$. Der Einzelwert von $4,35\unit{\milli\tesla}$ bei $x = 1,5\unit{\cm}$ wird dabei als isolierter Ableseausreißer nicht in die Mittelung einbezogen. Daher wird der Mittelwert des zentralen Plateaus als experimenteller Wert für die magnetische Flussdichte im Zentrum $B_{hh,1,exp} = \bar{B}_{hh,1,exp} = (4,26 \pm 0,01)\unit{\milli\tesla}$ angenommen.
+Der theoretische Vergleichswert für diesen Abstand beträgt $B_{hh,1,\text{theo}} = 6{,}07\unit{\milli\tesla}$ (siehe \autoref{eq:helmholtz}). Im Plateau zwischen $x = 1{,}2\unit{\cm}$ und $x = 2{,}3\unit{\cm}$ ergibt sich ohne den Ausreißer bei $x = 1{,}5\unit{\cm}$ ($4{,}350\unit{\milli\tesla}$) ein Mittelwert von $\bar{B}_{hh,1,\text{exp}} = (4{,}258 \pm 0{,}004)\unit{\milli\tesla}$.
 
 \subsubsection{Abstand 2}
-Für den zweiten Abstand wurde $d_2 = 7,9\unit{\cm}$ zwischen den Spulen gewählt. Die Messungen befinden sich in \autoref{tab:hh_2}. Sie werden in \autoref{fig:hh_2} dargestellt.
+Für den zweiten Abstand wurde $d_2 = (7{,}90 \pm 0{,}05)\unit{\cm}$ zwischen den Spulen gewählt. Die Messungen befinden sich in \autoref{tab:hh_2} und werden in \autoref{fig:hh_2} dargestellt.
 
 \begin{table}[H]
 	\centering
-	\caption{Messdaten des Spulenpaars in der zweiten Position \\ mit $d_2 = 7,9\unit{\cm}$.}
+	\caption{Messdaten des Spulenpaars in der zweiten Position mit $d_2 = (7{,}90 \pm 0{,}05)\unit{\cm}$ und $\sigma_B = 0{,}0005\unit{\milli\tesla}$.}
 	\label{tab:hh_2}
 	\begin{tblr}{
 			colspec = {S[table-format=2.1] S[table-format=1.3]}
 		}
 		\toprule
-		$x / \unit{\cm}$ & $B / \unit{\milli\T}$ \\
+		$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
 		\midrule
 		0,8 & 4,799 \\
 		1,0 & 4,900 \\
@@ -265,31 +219,24 @@ Für den zweiten Abstand wurde $d_2 = 7,9\unit{\cm}$ zwischen den Spulen gewähl
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\linewidth]{build/v308HH_2.pdf}
-	\caption{Darstellung der Messdaten aus \autoref{tab:hh_2}.}
+	\caption{Messdaten aus \autoref{tab:hh_2} mit Fehlerbalken ($\sigma_x = 0{,}05\unit{\cm}$, $\sigma_B = 0{,}0005\unit{\milli\tesla}$).}
 	\label{fig:hh_2}
 \end{figure}
 
-Über \autoref{eq:helmholtz_ideal} lässt sich der theoretische Wert des Magnetfelds zu
-\begin{equation}
-	B_{hh,2,theo} = 5,47\unit{\milli\tesla}
-\end{equation}
-berechnen. 
-
-Über alle zehn inneren Messpunkte ($x = 0,8\unit{\cm}$ bis $3,0\unit{\cm}$) ergibt sich $\bar{B}_{hh,2,exp} = (4,87 \pm 0,05)\unit{\milli\tesla}$, beschränkt man sich auf den zentrumsnahen Bereich $x = 2,0\unit{\cm}$ bis $x = 3,0\unit{\cm}$, liegt der Mittelwert nahezu identisch bei $(4,88 \pm 0,05)\unit{\milli\tesla}$).
+Der theoretische Vergleichswert via \autoref{eq:helmholtz} liegt bei $B_{hh,2,\text{theo}} = 5{,}47\unit{\milli\tesla}$. Über alle zehn inneren Messpunkte ($x = 0{,}8\unit{\cm}$ bis $3{,}0\unit{\cm}$) ergibt sich $\bar{B}_{hh,2,\text{exp}} = (4{,}865 \pm 0{,}014)\unit{\milli\tesla}$, im zentrumsnahen Bereich ($2{,}0\unit{\cm}$ bis $3{,}0\unit{\cm}$) $(4{,}88 \pm 0{,}02)\unit{\milli\tesla}$.
 
 \subsubsection{Abstand 3}
-Zuletzt wurde der Abstand zwischen den Spulen auf $d_3 = 10\unit{\cm}$ eingestellt.
-Dazu wurden die Ergebnisse der Messung in \autoref{tab:hh_3} festgehalten und in \autoref{fig:hh_3} graphisch dargestellt.
+Zuletzt wurde der Abstand zwischen den Spulen auf $d_3 = (10{,}00 \pm 0{,}05)\unit{\cm}$ eingestellt. Die Ergebnisse sind in \autoref{tab:hh_3} festgehalten und in \autoref{fig:hh_3} dargestellt.
 
 \begin{table}[H]
 	\centering
-	\caption{Messdaten des Spulenpaars in der dritten Position \\ mit $d_3 = 10\unit{\cm}$.}
+	\caption{Messdaten des Spulenpaars in der dritten Position mit $d_3 = (10{,}00 \pm 0{,}05)\unit{\cm}$ und $\sigma_B = 0{,}0005\unit{\milli\tesla}$.}
 	\label{tab:hh_3}
 	\begin{tblr}{
 			colspec = {S[table-format=2.1] S[table-format=1.3]}
 		}
 		\toprule
-		$x / \unit{\cm}$ & $B / \unit{\milli\T}$ \\
+		$x / \unit{\cm}$ & $B / \unit{\milli\tesla}$ \\
 		\midrule
 		0,8 & 4,275 \\
 		1,2 & 4,210 \\
@@ -318,23 +265,19 @@ Dazu wurden die Ergebnisse der Messung in \autoref{tab:hh_3} festgehalten und in
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\linewidth]{build/v308HH_3.pdf}
-	\caption{Darstellung der Messdaten aus \autoref{tab:hh_3}.}
+	\caption{Messdaten aus \autoref{tab:hh_3} mit Fehlerbalken ($\sigma_x = 0{,}05\unit{\cm}$, $\sigma_B = 0{,}0005\unit{\milli\tesla}$).}
 	\label{fig:hh_3}
 \end{figure}
 
-Durch Einsetzen in \autoref{eq:helmholtz_ideal} ergibt sich der theoretische Wert
-\begin{equation}
-	B_{hh,3,theo} = 4,31\unit{\milli\tesla}
-\end{equation}
-Bei einem Spulenabstand von $d_3 = 10\unit{\cm} > R$ ist die Helmholtz-Bedingung nicht mehr erfüllt, sodass sich im Innenraum statt eines homogenen Plateaus eine deutliche Sattelung des Magnetfelds bildet. Die Messwerte sinken zunächst auf ein lokales Minimum bei $x = 2,8\unit{\cm}$ ($B_{exp} = 4,078\unit{\milli\tesla}$) ab und steigen in Richtung der zweiten Spule wieder symmetrisch an. Somit wird dieser Wert als experimenteller Wert $B_{hh,3,exp} = 4,078\unit{\milli\tesla}$ angenommen.
+Der theoretische Vergleichswert über \autoref{eq:helmholtz} beträgt $B_{hh,3,\text{theo}} = 4{,}31\unit{\milli\tesla}$. Bei $d_3 = 10{,}00\unit{\cm} > R$ bildet sich ein deutlicher Sattelpunkt mit einem lokalen Minimum bei $x = (2{,}80 \pm 0{,}05)\unit{\cm}$ und $B_{hh,3,\text{exp}} = (4{,}078 \pm 0{,}001)\unit{\milli\tesla}$.
 
 \subsection{Hysteresekurve}
 
-Zuletzt wird eine Toroidspule mit einem Eisenkern betrachtet. Für einen steigenden und fallenden Strom wird nun die magnetische Flussdichte betrachtet. Die Messungen wurden in \autoref{tab:hysterese} eingetragen. Die Messergebnisse sind in \autoref{fig:hysterese} graphisch dargestellt.
+Zuletzt wird eine Toroidspule mit einem Eisenkern betrachtet. Die hier ausgewerteten Messdaten wurden nach Rücksprache mit der Übungsleiterin von einer anderen Praktikumsgruppe übernommen. Für steigenden und fallenden Strom sind die Werte in \autoref{tab:hysterese} eingetragen und in \autoref{fig:hysterese} dargestellt.
 
 \begin{table}[H]
 	\centering
-	\caption{Messdaten zur Aufnahme der Hysteresekurve der Ringspule ($N = 595$, Luftspalt $d = 3\,\text{mm}$).}
+	\caption{Messdaten (einer weiteren Gruppe) zur Aufnahme der Hysteresekurve der Ringspule ($N = 595$, Luftspalt $d = 3\,\text{mm}$).}
 	\label{tab:hysterese}
 	\begin{tabular}{cc @{\hspace{1.8em}} cc @{\hspace{1.8em}} cc}
 		\toprule
